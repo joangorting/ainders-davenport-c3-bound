@@ -1,0 +1,7 @@
+name = "davenport_c53_record"
+version = "0.1.0"
+defaultTargets = ["DavenportC53Record"]
+
+[[lean_lib]]
+name = "DavenportC53Record"
+moreLeanArgs = ["-DwarningAsError=true"]

@@ -1,0 +1,1489 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{lmodern,array,enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{19,67,95}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={A Uniform Upper Bound C53 <= 231/71 for the Rank-Three Davenport Constant and Sub-13/4 Bounds Away from n = 143},
+  pdfauthor={Anders Houlberg}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\AAff}{\mathbb{A}}
+\newcommand{\dav}{\mathsf{D}}
+\newcommand{\sconst}{\mathsf{s}}
+\newcommand{\etaconst}{\eta}
+\newcommand{\vspan}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\rplus}{\mathbin{\widehat{+}}}
+
+\linespread{1.05}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\belowcaptionskip}{5pt}
+\AddToHook{cmd/thebibliography/after}{\setlength{\itemsep}{1pt}\small}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{\textbf{A Uniform Upper Bound $C_{53} \le 231/71$ for the Rank-Three
+Davenport Constant and Sub-$13/4$ Bounds Away from $n = 143$}}
+
+\author{Anders Houlberg\\[3pt]
+  \small Ainders Math Lab, Copenhagen, Denmark\\
+  \small\href{mailto:anders@ainders.dk}{\texttt{anders@ainders.dk}}\quad
+  \href{https://orcid.org/0009-0001-5943-3957}{ORCID: 0009-0001-5943-3957}}
+
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\dav(G)$ denote the Davenport constant of a finite abelian group $G$, and let
+$C_{53} := \sup_{n \ge 2} (\dav(C_n^3) - 1)/(n - 1)$ be the normalized extremal
+constant for homocyclic abelian groups of rank three $C_n^3 = (\Z/n\Z)^3$
+(Constant~53a of \code{teorth/optimizationproblems}). The classical conjecture
+predicts $\dav(C_n^3) = 3n - 2$ for all $n \ge 1$ ($C_{53} = 3$). Following
+December~2026 advances by Xiang ($56/17$), Eriksson ($62/19$), and Wright
+($463/142$, bottlenecked at $n = 143 = 11 \cdot 13$), we prove two core
+import-free short zero-sum theorems and combine them with unrefereed
+December~2026 bounds~(I1)--(I4) and an estimate at $p=13$ to obtain two bounds valid
+over all integers $n \ge 2$:
+\begin{enumerate}[nosep,leftmargin=1.8em]
+  \item \textbf{New global upper bound:} $C_{53} \le 231/71 \approx 3.25352113$,
+  strictly improving $463/142 \approx 3.26056338$ by $1/142$, with
+  $\dav(C_{143}^3) \le 463$. This is achieved by proving
+  $\sconst_{\le 14}(C_{11}^3) \le 142$ (yielding $A(11) = 56$ and $c(11) = 36$
+  via~(I1)) through \emph{Two-Stage Reserve-and-Absorb} in $\F_{11}[C_{11}^3]$,
+  underpinned by a multiplicity-free short-zero-free quadric bound $|R| \le 111$
+  in $\F_{11}^3$, an elementary coprime quadric intersection dichotomy over $\F_p$
+  for every odd prime $p \ge 3$ (featuring a six-line Frobenius bijection on
+  $Q^-(3,p)$ without Hasse--Weil or B\'ezout's theorem), and a multiplicity-free
+  intersection bound $|T_1| \le 36$ in $\F_{11}^3$ proved without external
+  restricted-sumset theorems, together with an explicit $p = 17$ ladder
+  ($c(17) = 62$) that shifts the universal tail to prime powers $Q \ge 19$.
+  \item \textbf{Sub-$13/4$ clearance away from $n = 143$:} By giving an
+  import-free proof of $\etaconst(C_7^3) \le 94$ (combining exact
+  two-dimensional line-multiplicity bounds $f(7,1..5)$, a multiplicity-$6$
+  structure lemma, an eight-plane pigeonhole reduction, a four-line
+  $\PP^2(\F_7)$ $9$-arc parity lemma, and exhaustive three-orbit elimination of
+  all $9$-vector multiplicity-$6$ cores in $\F_7^3$) and combining it with~(I3)
+  and~(I4), we obtain $A(7) = 30$ and $c(7) = 18$, proving that every integer
+  $n \ge 2$ with $n \neq 143$ satisfies
+  $(\dav(C_n^3) - 1)/(n - 1) \le 123/38 \approx 3.23684211 < 13/4 = 3.25$
+  (concretely $\dav(C_{77}^3) \le 247$ and $\dav(C_{1001}^3) \le 3235$).
+\end{enumerate}
+In our explicit estimates, $n = 143$ is the sole remaining index above $13/4$.
+An AST-audited zero-float Python verifier checks the finite calculations in this
+paper. A standalone pure-\code{Init} Lean~4.34.1 library (zero Mathlib, zero
+\code{sorryAx}, zero \code{native_decide}) verifies selected finite certificates,
+arithmetic recurrences, and the all-$n \ge 2$ deduction \emph{conditional on} an
+abstract interface (\code{GroupBounds}, where $\dav, \dav_k, \sconst_{\le L}$
+are uninterpreted predicates) and explicit local-bound hypotheses. The geometric
+and group-algebra arguments are paper proofs; Section~\ref{sec:verification}
+specifies the exact boundary of each verification layer.
+
+\medskip
+{\raggedright\noindent\textbf{Keywords}\quad Davenport constant, zero-sum sequences,
+rank-three abelian groups, finite quadrics, Frobenius bijection,
+Lean~4 formal verification.\\
+\textbf{MSC 2020}\quad 11B75, 11P70, 20K01, 51E20, 68V20.\par}
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+For a finite abelian group $G$ written additively, the \emph{Davenport constant}
+$\dav(G)$ is the smallest positive integer $\ell$ such that every sequence
+$S = g_1 \cdots g_\ell$ of length $\ell$ over $G$ contains a nonempty zero-sum
+subsequence~\cite{GG2006}. For the homocyclic abelian group of rank three
+$C_n^3 = (\Z/n\Z)^3$ ($n \ge 2$), the sequence
+$e_1^{n-1} e_2^{n-1} e_3^{n-1}$ gives the trivial lower bound
+$\dav(C_n^3) \ge 3n - 2$, and Olson's $p$-group theorem~\cite{Olson1969}
+establishes exact equality $\dav(C_{p^a}^3) = 3p^a - 2$ for every prime power
+$p^a$. It is a longstanding conjecture that $\dav(C_n^3) = 3n - 2$ holds for
+every integer $n \ge 1$~\cite{GG2006,Gao2000}.
+
+Following Constant~53a of \code{teorth/optimizationproblems}~\cite{TaoOpt53a},
+define the normalized supremum
+\[
+  C_{53} \;:=\; \sup_{n \ge 2} \frac{\dav(C_n^3) - 1}{n - 1} \;\ge\; 3.
+\]
+Writing the excess over the trivial bound as
+$E(n) := \dav(C_n^3) - (3n - 2) \ge 0$, we have
+$C_{53} = 3 + \sup_{n \ge 2} E(n)/(n - 1)$.
+
+\paragraph{Historical context and the 2026 uniform frontier.}
+Early structural work on rank-three zero-sum constants~\cite{Gao2000,Edel2007,
+GHST2007,BSP2007,BSPlarge,FreezeSchmid2010,FanGaoZhong2011} established the
+inductive method, multi-zero-sum recurrences, and sharp prime-power estimates.
+Chintamani--Moriya--Gao--Paul--Thangadurai~\cite{CMMPT2012} gave
+$\dav(C_n^3) \le 3^{\omega(n)}(n - 1) + 1$; building on earlier uniform linear
+bounds from Alon--Dubiner~\cite{AlonDubiner1995}, Zakarczemny~\cite{Zak2019}
+obtained the explicit uniform bound $C_{53} \le 20369$.
+In~2026, Grinsztajn~\cite{Grinsztajn2026} lowered this to $C_{53} \le 4$ via
+$\dav(C_n^3) \le 4n - P(n) - 2$, where $P(n)$ is the largest prime power dividing $n$. Han and Zhang~\cite{HanZhang2026a}
+introduced a linear-in-$p$ group-ring method for $\sconst(C_n^r)$
+(see also their non-effective asymptotic theorem for $\sconst(C_n^3)$ at
+sufficiently large odd $n$~\cite{HanZhang2026b}). Building on this algebraic
+framework, December~2026 saw rapid uniform improvements valid for \emph{all}
+$n \ge 2$:
+\begin{itemize}[nosep,leftmargin=1.8em]
+  \item Xiang~\cite{Xiang2026} proved $C_{53} \le 56/17 \approx 3.294118$
+  (and $233/71 \approx 3.281690$ using the additional input
+  $\etaconst(C_5^3) = 33$ from~\cite[Theorem~1.7]{GHST2007}) via $J^2$-factor interpolation
+  $\sconst_{\le p+r}(C_p^3) \le 19p - 30 - 8r$.
+  \item Eriksson~\cite{Eri53a2026} proved $C_{53} \le 62/19 \approx 3.263158$
+  (bottlenecked at $n = 77$) via two-pack Steinitz-exchange interpolation
+  $\sconst_{\le p+r}(C_p^3) \le \max(18p - 29 - 8r, 19p - 36 - 17r)$, a
+  four-step universal multi-zero-sum slope $\le 6.28$, single-stage quadric
+  reserve-and-absorb $\sconst_{\le 8}(C_7^3) \le 87$, and eight-core saturation
+  $\etaconst(C_5^3) \le 47$.
+  \item Wright~\cite{NW2026} extended Eriksson's $p = 7$ reserve-and-absorb to
+  $r = 2$, proving $\sconst_{\le 9}(C_7^3) \le 79$ ($A(7) = 31$, $c(7) = 19$,
+  $\dav(C_{77}^3) \le 248$) and shifting the unique global bottleneck to
+  $n = 143 = 11 \cdot 13$ with the reported estimate
+  $C_{53} \le 463/142 \approx 3.26056338$.
+\end{itemize}
+Table~\ref{tab:history} summarizes the progression of uniform effective upper
+bounds on $C_{53}$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Uniform upper bounds on $C_{53}$ over all integers $n \ge 2$ and one
+restricted estimate ($n \neq 143$). Asterisks on earlier entries follow~\cite{TaoOpt53a}.
+We mark both estimates here as provisional.}
+\label{tab:history}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Reference & Year & Upper bound & Primary method / bottleneck \\
+\midrule
+Zakarczemny~\cite{Zak2019} & 2019 & $20369$ & Inductive rank-$3$ bound \\
+Grinsztajn~\cite{Grinsztajn2026} & 2026 & $4$ & $\dav(C_n^3) \le 4n - P(n) - 2$ \\
+Xiang~\cite{Xiang2026} & Dec 2026 & $56/17 \approx 3.294118^*$ & $J^2$-factor interpolation ($n = 35$) \\
+Eriksson~\cite{Eri53a2026} & Dec 2026 & $62/19 \approx 3.263158^*$ & Two-pack Steinitz, $p=7$ quadric, $\etaconst_5 \le 47$ ($n = 77$) \\
+Wright~\cite{NW2026} & Dec 2026 & $463/142 \approx 3.260563^*$ & $r = 2$ quadric at $p = 7$ ($n = 143$) \\
+\textbf{This work} & Dec 2026 & $\mathbf{231/71 \approx 3.253521^*}$ & Two-stage quadric at $p = 11$, $p = 17$ peel ($n = 143$) \\
+\textbf{This work ($n \neq 143$)} & Dec 2026 & $\mathbf{123/38 \approx 3.236842^*}$ & Self-contained $\etaconst(C_7^3) \le 94$ ($n = 77$, $< 13/4$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Main theorems.}
+In order to beat $463/142$, one must break the $n = 143 = 11 \cdot 13$
+bottleneck governed by $c(11) = 37$ ($A(11) = 57$). Single-stage Dickson
+reserve-and-absorb fails at $p = 11, r = 3$ for two independent reasons: first,
+Dickson's raw point bound $p^2 + p = 132$ exceeds the guaranteed Case~B remainder
+of $118$ terms. Second, reserving a single repeated element saves only two terms
+($145 \to 143$), stopping $1$ short of the threshold $142$ required to drop
+$\dav_8(C_{11}^3)$ from $142$ to $141$. We overcome both barriers simultaneously
+and also clear $n = 77$ strictly below $13/4 = 3.25$.
+
+\begin{theorem}[Two-Stage Reserve-and-Absorb at $p = 11$]
+\label{thm:s14-p11}
+Every sequence of length $142$ over $C_{11}^3$ contains a nonempty zero-sum
+subsequence of length at most $14$, i.e., $\sconst_{\le 14}(C_{11}^3) \le 142$
+(proved without December~2026 preprint inputs). Combined with~\textup{(I1)},
+this yields $\dav_k(C_{11}^3) \le 11k + 56$ for all $k \ge 1$
+($A(11) = 56$, $c(11) = 36$).
+\end{theorem}
+
+\begin{theorem}[Import-Free Short Zero-Sum Bound at $p = 7$]
+\label{thm:eta7-94}
+Every sequence of length $94$ over $C_7^3$ contains a nonempty zero-sum
+subsequence of length at most $7$, i.e., $\etaconst(C_7^3) \le 94$
+(proved without December~2026 preprint inputs). Combined with~\textup{(I3)}
+and~\textup{(I4)}, this yields $\dav_k(C_7^3) \le 7k + 30$ for all $k \ge 1$
+($A(7) = 30$, $c(7) = 18$).
+\end{theorem}
+
+\begin{theorem}[Global Bound $C_{53} \le 231/71$ and Sub-$13/4$ Clearance]
+\label{thm:global}
+Assuming \textup{(I1)--(I4)} of Section~\ref{sec:prelim} and the $p=13$ estimate of
+Eriksson~\cite[Prop.~4.2]{Eri53a2026}, every integer $n \ge 2$ satisfies
+\begin{enumerate}[label=\textup{(\roman*)},nosep,leftmargin=2em]
+  \item $\dfrac{\dav(C_n^3) - 1}{n - 1} \;\le\; \dfrac{231}{71} \approx 3.25352113$,
+  hence $C_{53} \le 231/71$, with $\dav(C_{143}^3) \le 463$.
+  \item Whenever $n \neq 143$,
+  $\dfrac{\dav(C_n^3) - 1}{n - 1} \;\le\; \dfrac{123}{38} \approx 3.23684211 \;<\; \dfrac{13}{4} = 3.25$,
+  with $\dav(C_{77}^3) \le 247$ and $\dav(C_{1001}^3) \le 3235$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Scope of the new arguments.}
+Building on the classical base theorems in Section~\ref{sec:prelim}, we isolate
+the following self-contained local steps:
+\begin{enumerate}[nosep,leftmargin=1.8em]
+  \item \emph{Geometric irreducibility over $\overline{\F}_{11}$:} We explicitly
+  rule out $\overline{\F}_{11}$-reducible conjugate plane pairs $L\bar{L} = 0$
+  (whose $\F_{11}$-locus is empty or a single affine line, holding at most $20$
+  terms).
+  \item \emph{Elementary coprime quadric intersection dichotomy (all odd primes
+  $p \ge 3$):} We prove $|Z(Q_1) \cap Z(Q_2)| \le 3p + 1$ outside four-line
+  configurations across all three projective quadric classes, using a six-line
+  Frobenius bijection $\PP^1(\F_{p^2}) \xrightarrow{\sim} Q^-(3,p)(\F_p)$ on
+  the elliptic quadric with zero Hasse--Weil, zero B\'ezout's theorem, and zero
+  random sampling.
+  \item \emph{Hyperbolic paraboloid (2+2) and restricted sumsets without DDSH:}
+  We handle both smooth $Q^+(3,11)$ and hyperbolic paraboloids uniformly via
+  points at infinity, close Cases~(4C) and~(2+2) by a three-line pure
+  pigeonhole lemma, and close Case~(4P) via a kernel-decidable check of all
+  $\binom{11}{7} = 330$ seven-element subsets of $\F_{11}$.
+\end{enumerate}
+
+\section{Preliminaries, Group-Ring Toolkit, and Base Bounds}
+\label{sec:prelim}
+
+For a finite abelian group $G$ and integers $k, L \ge 1$:
+\begin{itemize}[nosep,leftmargin=1.8em]
+  \item $\dav_k(G)$ is the least $d$ such that every sequence of length $d$ over
+  $G$ contains $k$ pairwise disjoint nonempty zero-sum subsequences
+  ($\dav_1(G) = \dav(G)$).
+  \item $\sconst_{\le L}(G)$ is the least $d$ such that every sequence of length
+  $d$ over $G$ contains a nonempty zero-sum subsequence of length at most $L$
+  (or $+\infty$ if no finite threshold exists, as happens when $L < \exp(G)$).
+  Set $\etaconst(G) := \sconst_{\le \exp(G)}(G)$.
+  \item $\sconst(G)$ is the least $d$ such that every sequence of length $d$
+  over $G$ contains a zero-sum subsequence of exact length $\exp(G)$.
+\end{itemize}
+A sequence over $G$ is \emph{short-zero-free} if it has no nonempty zero-sum
+subsequence of length at most $\exp(G)$.
+
+\begin{lemma}[Inductive Method and Freeze--Schmid Proposition~3.1~\cite{FreezeSchmid2010}]
+\label{lem:fs}
+For all integers $p, m, k \ge 1$ and $L \ge p$:
+\begin{enumerate}[label=\textup{(\roman*)},nosep,leftmargin=2em]
+  \item $\dav(C_{pm}^3) \le \dav_{\dav(C_m^3)}(C_p^3)$.
+  \item $\dav_{k+1}(C_p^3) \le \max\bigl(\dav_k(C_p^3) + L,\; \sconst_{\le L}(C_p^3) - 1\bigr)$.
+  \item If $\dav_{k_0}(C_p^3) \le p k_0 + A$ and $p(k_0 + 1) + A \ge \etaconst(C_p^3) - 1$,
+  then $\dav_k(C_p^3) \le p k + A$ for all $k \ge k_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) projects $C_{pm}^3 \twoheadrightarrow C_p^3$: extracting $\dav(C_m^3)$
+disjoint zero-sum subsequences modulo $p$ and dividing their sums by $p$ yields
+a sequence of length $\dav(C_m^3)$ in $C_m^3$, which contains a nonempty
+zero-sum lifting to $C_{pm}^3$.
+For~(ii), let $|S| = \max(\dav_k(C_p^3) + L, \sconst_{\le L}(C_p^3) - 1)$, set
+$g_0 := -\sum_{x \in S} x$, and form $T := g_0 \cdot S$. Since
+$|T| = |S| + 1 \ge \sconst_{\le L}(C_p^3)$, $T$ contains a nonempty zero-sum
+subsequence $A$ of length $1 \le |A| \le L$. If $g_0 \notin A$, then
+$|S \setminus A| \ge \dav_k(C_p^3)$ yields $k$ further disjoint zero-sums in
+$S \setminus A$. If $g_0 \in A$, then $B := T \setminus A \subseteq S$ has
+zero sum and $|B| \ge \dav_k(C_p^3) + 1$; removing any $x_0 \in B$ yields $k$
+disjoint zero-sums $U_1, \dots, U_k \subseteq B \setminus \{x_0\}$, and their
+complement $B \setminus (U_1 \sqcup \cdots \sqcup U_k) \ni x_0$ supplies the
+$(k+1)$-st disjoint zero-sum.
+Part~(iii) follows from~(ii) with $L = p$ by induction on $k \ge k_0$ (verified
+constructively as \code{linear_stabilization} in \code{Defs.lean}).
+\end{proof}
+
+\paragraph{Group algebra and coordinate maps.}
+For a prime $p$, work in the commutative group algebra $R = \F_p[C_p^3]$ with
+augmentation ideal $J = (t_1, t_2, t_3)$, where $t_i = [e_i] - 1$ satisfies
+$t_i^p = 0$. Thus $R \cong \F_p[t_1, t_2, t_3]/(t_1^p, t_2^p, t_3^p)$ and
+$J^{3p-2} = 0$~\cite{Olson1969}. For $a = (a_1, a_2, a_3) \in \F_p^3$ (with
+$a_i \in \{0, \dots, p-1\}$), the binomial expansion
+$[a] = \prod_{i=1}^3 (1 + t_i)^{a_i} = \sum_{d_i \ge 0} \prod_{i=1}^3 \binom{a_i}{d_i} t_1^{d_1} t_2^{d_2} t_3^{d_3}$
+defines coordinate maps $\Phi_1 \colon \F_p^3 \to \F_p^4$,
+$\Phi_1(x) = (1, x_1, x_2, x_3)$, and $\Phi_2 \colon \F_p^3 \to \F_p^{10}$,
+\[
+  \Phi_2(x) \;=\; \Bigl(1,\, x_1,\, x_2,\, x_3,\, \tbinom{x_1}{2},\, \tbinom{x_2}{2},\,
+  \tbinom{x_3}{2},\, x_1 x_2,\, x_1 x_3,\, x_2 x_3\Bigr),
+\]
+such that $\sum_{x \in B} \lambda_x [x] - [v] \in J^{d+1}$ if and only if
+$\sum_{x \in B} \lambda_x \Phi_d(x) = \Phi_d(v)$ ($d \in \{1, 2\}$). For every
+odd prime $p$, a linear functional on $\F_p^{10}$ composed with $\Phi_2$ is
+precisely a polynomial $Q \in \F_p[x_1, x_2, x_3]$ of total degree at most $2$
+(since $x_i^2 = 2\binom{x_i}{2} + x_i$).
+
+\begin{lemma}[Elementary Symmetric Ideal Identity~\cite{HanZhang2026a,Xiang2026,Eri53a2026}]
+\label{lem:esymm}
+Let $p$ be prime, $c \in C_p^3$, and $F_0, \dots, F_{2p-2} \in \F_p[C_p^3]$
+satisfy $F_j = [c] + \eta_j$ with $\eta_j \in J^{\delta_j}$ ($\delta_j \ge 1$)
+and $\eta_j = 0$ for all $j$ in a nonempty index set $Z \subseteq \{0, \dots, 2p-2\}$.
+Then
+\[
+  e_p(F_0, \dots, F_{2p-2}) - 1 \;\in\; J^D, \qquad
+  D \;:=\; \min_{\substack{C \subseteq \{0,\dots,2p-2\} \setminus Z \\ |C| = p}}
+  \sum_{j \in C} \delta_j
+\]
+(with $D = \infty$ if $|\{0,\dots,2p-2\} \setminus Z| < p$).
+\end{lemma}
+
+\begin{proof}
+Expanding $e_p([c] + \eta_0, \dots, [c] + \eta_{2p-2})$ gives
+$\sum_{k=0}^p \binom{2p-1-k}{p-k} [c]^{p-k} e_k(\eta_0, \dots, \eta_{2p-2})$.
+By Lucas's theorem modulo $p$, $\binom{2p-1}{p} \equiv 1$ and
+$\binom{2p-1-k}{p-k} = \binom{p + (p-1-k)}{p-k} \equiv 0 \pmod{p}$ for
+$1 \le k \le p - 1$ (verified at $p = 11$ by \code{lucas_e11_identity}).
+Since $[c]^p = [pc] = 1$, $e_p(F) = 1 + e_p(\eta)$. Any $p$-subset $C$ meeting
+$Z$ vanishes, and every $p$-subset avoiding $Z$ contributes a product in
+$J^{\sum_{j \in C} \delta_j} \subseteq J^D$.
+\end{proof}
+
+\begin{theorem}[Classical Base Bounds and Self-Contained Derivations]
+\label{thm:base}
+Let $p$ be a prime.
+\begin{enumerate}[label=\textup{(\roman*)},nosep,leftmargin=2em]
+  \item \textup{(Olson~\cite{Olson1969})} For all $a, r \ge 1$,
+  $\dav(C_{p^a}^r) = r(p^a - 1) + 1$, and for any sequence $S$ of length $n$
+  over $C_p^r$ and $0 \le m \le n - r(p-1) - 1$,
+  $\sum_{j=0}^n (-1)^j \binom{n-j}{m} N^j(S) \equiv 0 \pmod{p}$, where $N^j(S)$
+  counts zero-sum $j$-subsequences of $S$.
+  \item For every prime $p \ge 5$, $\dav_2(C_p^3) \le (9p - 5)/2$.
+  \item \textup{(Bhowmik--Schlage-Puchta~\cite{BSP2007,BSPlarge})} For every
+  odd prime $p \ge 3$, $\sconst_{\le (3p-1)/2}(C_p^3) \le 6p - 3$.
+  \item \textup{(Reiher~\cite{Reiher2007})}
+  For every odd prime $p \ge 3$, $\sconst(C_p^2) \le 4p - 3$, and
+  $\etaconst(C_p^2) = 3p - 2$~\cite{Edel2007,GHST2007}.
+  \item \textup{(Edel et al.~\cite{Edel2007}; Zhang~\cite{Zhang2025})}
+  $\etaconst(C_3^3) \le 17$ and $\sconst_{\le 4}(C_3^3) \le 10$.
+  \item \textup{(Cauchy--Davenport~\cite{Cauchy1813,Davenport1935})} For
+  nonempty $A, B \subseteq \F_p$, $|A + B| \ge \min(p, |A| + |B| - 1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Self-contained proofs of~\textup{(ii)}, \textup{(iii)}, and $\sconst_{\le 4}(C_3^3) \le 10$ from~\textup{(i)}]
+\emph{Part~(ii):} Suppose $|S| = (9p - 5)/2$ over $C_p^3$ has no two disjoint
+nonempty zero-sums. Put $T := (-\sum S) \cdot S$ of length $n = (9p - 3)/2$,
+$d := (3p - 1)/2$, and $k := (3p + 1)/2$. Any nonempty zero-sum $A \subseteq T$
+of length $\le d$ forces two disjoint zero-sums in $S$ (if $-\sum S \notin A$,
+$|S \setminus A| \ge 3p - 2 = \dav(C_p^3)$; if $-\sum S \in A$,
+$|T \setminus A| \ge 3p - 1$ splits into two disjoint zero-sums). By
+complementation $N^j(T) = N^{n-j}(T)$, nonzero $N^j(T)$ for $1 \le j \le n - 1$
+lie in $[k, n - k]$. Weighting Olson's congruences~(i) ($0 \le m \le d$) by
+$\binom{-k}{d - m}$ via Chu--Vandermonde $\sum_{m=0}^d \binom{-k}{d-m}\binom{n-j}{m}
+= \binom{n-j-k}{d}$ annihilates $j \in [k, n - k]$ (since $0 \le n - j - k < d$)
+and leaves $\binom{3p-2}{d} + (-1)^n \binom{-k}{d} \equiv 3(-1)^{(p-1)/2} \not\equiv 0 \pmod{p}$
+for $p \ge 5$, contradiction.
+
+\emph{Part~(iii):} Suppose $|S| = 6p - 3$ over $C_p^3$ has no nonempty zero-sum
+of length $\le (3p - 1)/2$. Then $N^p(S) = 0$. Also $N^{3p}(S) = 0$ (any
+$3p$-term zero-sum splits into two nonempty zero-sums by $\dav(C_p^3) = 3p - 2$,
+the shorter of length $\le (3p - 1)/2$) and $N^{5p}(S) = 0$ (any $(4p - 3)$-term
+subsequence of a $5p$-term zero-sum contains a nonempty zero-sum of length
+divisible by $p$ via $\dav(C_p^3 \times C_p) = 4p - 3$, which cannot have length
+$p$ or $3p$, hence has length $2p$ and leaves a $3p$-term complement). Summing
+the $(0, 0)$-coefficient of $\prod_{x \in T}(1 - [(x, 1)]) = 0$ in
+$\F_p[C_p^3 \times C_p]$ over all subsequences $T \subseteq S$ of lengths
+$6p - 3, 5p - 3, 4p - 3$ ($m = 0, p, 2p$ deleted terms) yields modulo $p$:
+$1 + N^{2p} + N^{4p} \equiv 0$, $5 + 3 N^{2p} + N^{4p} \equiv 0$, and
+$10 + 3 N^{2p} \equiv 0$. For $p = 3$ the third congruence gives $1 \equiv 0$;
+for $p \ge 5$ eliminating $N^{4p}$ gives $N^{2p} \equiv -2$ and hence
+$10 - 6 = 4 \equiv 0 \pmod{p}$, contradiction.
+
+\emph{Zhang's $\sconst_{\le 4}(C_3^3) \le 10$:} Suppose $|S| = 10$ over $C_3^3$
+has $N^j(S) = 0$ for $1 \le j \le 4$. Any zero-sum subsequence $Z \subseteq S$
+of length $8$ or $9$ satisfies $|Z| - 1 \ge 7 = \dav(C_3^3)$, hence splits into
+two nonempty zero-sum subsequences whose shorter part has length
+$\le \lfloor |Z|/2 \rfloor \le 4$, contradiction; thus $N^8(S) = N^9(S) = 0$.
+Weighting Olson's congruences~(i) ($0 \le m \le 10 - 7 = 3$) by $\binom{-3}{3 - m}$
+via Chu--Vandermonde $\sum_{m=0}^3 \binom{-3}{3 - m}\binom{10 - j}{m} = \binom{7 - j}{3}$
+annihilates $j \in \{5, 6, 7\}$ ($0 \le 7 - j < 3$) and leaves
+$\binom{7}{3} + (-1)^{10}\binom{-3}{3} N^{10}(S) = 35 - 10 N^{10}(S) \equiv 2 + 2 N^{10}(S) \equiv 0 \pmod{3}$,
+impossible for $N^{10}(S) \in \{0, 1\}$.
+\end{proof}
+
+\paragraph{Imported December~2026 bounds.}
+The two short zero-sum assertions $\sconst_{\le 14}(C_{11}^3) \le 142$
+(Theorem~\ref{thm:s14-p11}) and $\etaconst(C_7^3) \le 94$
+(Theorem~\ref{thm:eta7-94}) are proved without using~\textup{(I1)--(I4)}.
+The multi-zero-sum deductions use~\textup{(I1)} at $p = 11$ and~\textup{(I3)--(I4)}
+at $p = 7$; the global deduction in Theorem~\ref{thm:global} also uses~\textup{(I2)}
+and the remaining local estimates (including~\cite[Prop.~4.2]{Eri53a2026} at
+$p = 13$). The theorem numbers below refer to the displayed numbering in the
+cited unrefereed December~2026 preprints~\cite{Eri53a2026,NW2026}, which are
+used as external inputs:
+\begin{enumerate}[label=\textup{(I\arabic*)},nosep,leftmargin=2.4em]
+  \item Eriksson~\cite[Theorem~3.3]{Eri53a2026}: for every prime $p \ge 5$ and
+  $0 \le r \le (p - 3)/2$, $\sconst_{\le p+r}(C_p^3) \le \max(18p - 29 - 8r,\, 19p - 36 - 17r)$.
+  \item Eriksson~\cite[Theorem~4.1]{Eri53a2026}: for every odd prime $p \ge 17$
+  and $k \ge 1$, $\dav_k(C_p^3) \le pk + \lfloor 628(p - 1)/100 \rfloor$,
+  hence $c(p) \le \lfloor 428(p - 1)/100 \rfloor$.
+  \item Eriksson~\cite[Theorems~5.3 and~6.3]{Eri53a2026}: $\sconst_{\le 8}(C_7^3) \le 87$
+  and $\etaconst(C_5^3) \le 47$ (giving $A(5) = 16$, $c(5) = 8$).
+  \item Wright~\cite{NW2026}: $\sconst_{\le 9}(C_7^3) \le 79$.
+\end{enumerate}
+Theorem~\ref{thm:global}(i) survives either of two separate relaxations at $p=7$.
+With $\sconst_{\le 8}(C_7^3) \le 87$, one may use Wright's ladder~\cite{NW2026}
+with $\etaconst(C_7^3) \le 97$ in place of Theorem~\ref{thm:eta7-94}.
+Alternatively, retaining $\etaconst(C_7^3) \le 94$, one may weaken the
+$\sconst_{\le 8}$ bound in~\textup{(I3)} to $88$. Each relaxation alone gives
+$c(7)=19$ and $13/4 < 231/71$ at $n=77$. Applying both gives $c(7)=20$
+in this ladder, which no longer suffices. Our proof of Theorem~\ref{thm:global}(ii)
+uses both stronger bounds to obtain $c(7)=18$.
+
+\section{Multiplicity-Free Quadric and Intersection Bounds in \texorpdfstring{$\F_{11}^3$}{F11\textasciicircum 3}}
+\label{sec:lemmasAB}
+
+Throughout this section we establish the two geometric-combinatorial pillars of
+Two-Stage Reserve-and-Absorb at $p = 11$.
+
+\subsection{Geometric Reducibility and Lemma~A (\texorpdfstring{$|R| \le 111$}{|R| <= 111})}
+
+\begin{lemma}[Geometric Reducibility Elimination over $\overline{\F}_p$]
+\label{lem:geom-red}
+Let $p \ge 3$ be an odd prime, let $Q_1 \in \F_p[x_1, x_2, x_3]$ have total
+degree at most $2$ with $Q_1(0) = 1$, and let $R$ be a sequence (possibly with
+multiplicities) in $Z(Q_1) := \{x \in \F_p^3 : Q_1(x) = 0\}$ having no nonempty
+zero-sum subsequence of length $\le p$. If $Q_1$ is reducible over the
+algebraic closure $\overline{\F}_p$ (or has degree $1$), then
+$|R| \le 2(4p - 4)$. At $p = 11$, $|R| \le 80$.
+\end{lemma}
+
+\begin{proof}
+If $\deg Q_1 = 1$, then $Z(Q_1)$ is a single affine hyperplane not containing
+$0$. Translating $Z(Q_1)$ to $C_p^2$ shows that any $p$-term zero-sum in the
+translated plane sums to $0$ in $C_p^3$, so Reiher's theorem
+(Theorem~\ref{thm:base}(iv)) gives $|R| \le 4p - 4$. If $Q_1 = L_1 L_2$ with
+$L_1, L_2 \in \F_p[x_1, x_2, x_3]$ affine-linear, neither hyperplane $Z(L_i)$
+contains $0$ (as $Q_1(0) = 1$), giving $|R| \le 2(4p - 4)$. Finally, if $Q_1$
+is irreducible over $\F_p$ yet factors over $\overline{\F}_p$, Galois
+invariance forces $Q_1 = L \cdot \bar{L}$ for a conjugate pair of linear forms
+over $\F_{p^2}$. Since $Q_1(0) = L(0)\overline{L(0)} = 1$, replacing $L$ by
+$L / L(0)$ preserves $Q_1 = L \cdot \bar{L}$ and normalizes $L(0) = 1$. Writing
+$L = A + \omega B$ ($A, B \in \F_p[x_1, x_2, x_3]$ affine-linear,
+$\omega \in \F_{p^2} \setminus \F_p$), we have $A(0) = 1$ and $B(0) = 0$. For
+$x \in \F_p^3$, $Q_1(x) = 0$ if and only if $A(x) = B(x) = 0$, which is
+contained in the affine zero set $Z(A)$ avoiding $0$ (if $A \equiv 1$ is
+constant then $Z(Q_1) = \emptyset$; otherwise $Z(A)$ is an affine hyperplane
+avoiding $0$, and $Z(A) \cap Z(B)$ is empty or a single affine line, holding at
+most $2p - 2$ terms by Erd\H{o}s--Ginzburg--Ziv $\sconst(C_p) = 2p - 1$). Thus
+$|R| \le 4p - 4 \le 2(4p - 4)$.
+\end{proof}
+
+\begin{lemma}[Lemma~A: Multiplicity-Free Quadric Bound in $\F_{11}^3$]
+\label{lem:A}
+Let $Q_1 \in \F_{11}[x_1, x_2, x_3]$ be a geometrically irreducible degree-$2$
+polynomial with $Q_1(0) = 1$, and let $R \subseteq Z(Q_1)$ be a
+multiplicity-free sequence with no nonempty zero-sum subsequence of length
+$\le 11$. Then $|R| \le 111$.
+\end{lemma}
+
+\begin{proof}
+Write $Q_1(x) = x^\top A x + b^\top x + 1$ with symmetric $A \in \F_{11}^{3 \times 3}$.
+Applying an invertible linear map $x = P y$ ($P \in \mathrm{GL}_3(\F_{11})$,
+which fixes $0$ and preserves multiplicity-freeness and zero-sums of every
+length) diagonalizes $A$ to $\operatorname{diag}(d_1, d_2, d_3)$. Scaling
+coordinates with $d_i \neq 0$ reduces $d_i \in \{1, 2\}$ (since $2$ is a
+non-square modulo $11$), and permuting coordinates orders $d_1 \le d_2 \le d_3$
+in $\{0, 1, 2\}$. Negating coordinates with $d_i \neq 0$ reduces
+$b_i \in \{0, 1, 2, 3, 4, 5\}$; scaling coordinates with $d_i = 0$ reduces
+$b_i \in \{0, 1\}$. Completing the square in every coordinate with $d_i \neq 0$
+yields the completed-square constant
+$\gamma := 1 - \sum_{d_i \neq 0} b_i^2 (4 d_i)^{-1} \in \F_{11}$.
+
+A canonical form is geometrically reducible if and only if either
+($\rk A = 1$ and $b_j = 0$ for both $d_j = 0$) or
+($\rk A = 2$, $b_j = 0$ for the $d_j = 0$ coordinate, and $\gamma = 0$).
+Every remaining geometrically irreducible normalized parameter case falls into one
+of two exhaustive classes (covering all genuine $\mathrm{GL}_3(\F_{11})$-orbits,
+with possible repeats across parameterizations):
+
+\smallskip\noindent\textbf{Class~1 (Rank-$2$ elliptic cylinders $C \times \F_{11}$, $|C| = 12$).}
+Here $d_1 = b_1 = 0$, $\gamma \neq 0$, and $-d_3/d_2$ is a non-square modulo
+$11$. Since $-1$ is a non-square modulo $11$, this occurs precisely for
+$(d_2, d_3) \in \{(1, 1), (2, 2)\}$ and $b_2, b_3 \in \{0, \dots, 5\}$ with
+$\gamma \neq 0$, yielding exactly $2 \cdot 36 - 7 = 65$ canonical conics
+$C \subset \F_{11}^2 \setminus \{0\}$, each of cardinality $11 + 1 = 12$.
+For each $v \in C$, define the fiber $A_v := \{x \in \F_{11} : (x, v) \in R\}$.
+Every fiber satisfies $|A_v| \le 10$, because $\sum_{x \in \F_{11}} (x, v) = (0, 11v) = 0$
+is an $11$-term zero-sum.
+\begin{itemize}[nosep,leftmargin=1.6em]
+  \item If $A_v = \emptyset$ for some $v \in C$, then $|R| \le 11 \cdot 10 = 110 \le 111$.
+  \item Otherwise $|A_v| \ge 1$ for every $v \in C$. Exhaustive verification
+  (kernel-checked in Lean~4 as \code{all_65_elliptic_conics_f11_ok} and in
+  \code{certify_53a_world_record.py}) proves that every one of the $65$ conics
+  contains $k \in \{2, 3, 4\}$ pairwise distinct points $v_1, \dots, v_k \in C$
+  with $v_1 + \cdots + v_k = 0$. Since $R$ has no $k$-term zero-sum,
+  $0 \notin A_{v_1} + \cdots + A_{v_k}$, so $|A_{v_1} + \cdots + A_{v_k}| \le 10$.
+  Repeated Cauchy--Davenport (Theorem~\ref{thm:base}(vi)) yields
+  $\sum_{i=1}^k |A_{v_i}| - (k - 1) \le 10$, hence $\sum_{i=1}^k |A_{v_i}| \le 9 + k$.
+  Adding the remaining $12 - k$ fibers ($\le 10$ each) gives
+  \[
+    |R| \;\le\; (9 + k) + 10(12 - k) \;=\; 120 - 9(k - 1) \;\le\; 111.
+  \]
+\end{itemize}
+
+\smallskip\noindent\textbf{Class~2 (All $1{,}041$ other normalized parameter cases).}
+These $1{,}041$ normalized parameter cases (representing $39$ genuine
+$\mathrm{GL}_3(\F_{11})$-orbits alongside the $10$ genuine elliptic-cylinder
+orbits inside the $65$ canonical conics above) comprise all rank-$2$ hyperbolic
+cylinders ($|Z| = 110$), all smooth elliptic quadrics with smooth section at
+infinity ($|Z| = 110$), and all rank-$1$, paraboloid (including elliptic
+paraboloids with $|Z| = 121$), cone, and smooth hyperbolic quadrics
+($|Z| \in \{110, 121, 132\}$). We evaluate each zero set directly. If
+$|Z| \le 110$, trivially $|R| \le 110$. Otherwise $|Z| > 110$. For each
+$x \in Z := Z(Q_1)$, define
+\[
+  C_x \;:=\; \{y \in Z : -x - y \in Z\}, \qquad
+  \mathrm{bad}(x) \;:=\; \bigl|\{y \in C_x : y = x \;\lor\; y = -2x \;\lor\; 2y = -x\}\bigr|.
+\]
+The map $y \mapsto -x - y$ is a fixed-point-free involution on
+$C_x \setminus \{x, -2x, -2^{-1}x\}$, so
+$\mathrm{need}(x) := (|C_x| - \mathrm{bad}(x))/2 \in \Z_{\ge 0}$ counts the
+exact number of pairwise disjoint unordered pairs $\{y, -x - y\} \subseteq Z \setminus \{x\}$
+forming a $3$-element zero-sum $\{x, y, -x - y\} \subseteq Z$.
+Set $U := Z \setminus R$ and $k := |U| = |Z| - |R|$. Because $R$ is
+multiplicity-free with no $3$-term zero-sum, for every $x \in R$ each of its
+$\mathrm{need}(x)$ disjoint pairs must contain at least one $u \in U$, while
+each $u \in U$ belongs to at most one such pair $\{u, -x - u\}$ (occurring only
+when $x + u \in -Z$, equivalently $x \in C_u$). Double-counting
+$\{(x, u) \in R \times U : x + u \in -Z\}$ gives
+\[
+  \sum_{x \in R} \mathrm{need}(x) \;\le\; \sum_{u \in U} |C_u|.
+\]
+Hence the sum of the $|Z| - k$ smallest values of $\mathrm{need}$ cannot exceed
+the sum of the $k$ largest values of $|C_u|$. Exact integer evaluation
+(\code{certify_53a_world_record.py}) certifies $|R| \le 106$ in every case with
+$|Z| > 110$, and hence $|R| \le 110$ across all $1{,}041$ normalized parameter
+cases.
+\end{proof}
+
+\subsection{Elementary Coprime Quadric Dichotomy and Lemma~B (\texorpdfstring{$|T_1| \le 36$}{|T1| <= 36})}
+
+\begin{theorem}[Elementary Coprime Quadric Intersection Dichotomy over $\F_p$]
+\label{thm:dichotomy}
+Let $p \ge 3$ be any odd prime, let $Q_1 \in \F_p[x_1, x_2, x_3]$ be
+geometrically irreducible of degree $2$ with $Q_1(0) = 1$, and let
+$Q_2 \in \F_p[x_1, x_2, x_3]$ have degree at most $2$ with $Q_1 \nmid Q_2$.
+If $|Z(Q_1) \cap Z(Q_2)| > 3p + 1$, then $Z(Q_1) \cap Z(Q_2)$ is a
+union of four distinct affine lines in exactly one of three configurations:
+\begin{itemize}[nosep,leftmargin=1.8em]
+  \item[\textup{\textbf{(4P)}}] four parallel affine lines;
+  \item[\textup{\textbf{(4C)}}] four concurrent affine rulings of an affine
+  cone through its vertex $V \in \AAff^3(\F_p) \setminus \{0\}$, with no three
+  coplanar;
+  \item[\textup{\textbf{(2+2)}}] two rulings from each ruling family of a
+  smooth hyperbolic quadric $Q^+(3,p)$ of rank $4$ (the section at infinity
+  consists of two lines or is a smooth conic).
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Homogenize $Q_1, Q_2$ with variable $W$ to quadratic forms
+$\overline{Q}_1, \overline{Q}_2$ on $\PP^3(\F_p)$, with plane at infinity
+$H_\infty = \{W = 0\}$. Since $Q_1$ is geometrically irreducible,
+$\rk(\overline{Q}_1) \in \{3, 4\}$, yielding exactly three projective
+equivalence classes over $\F_p$:
+
+\smallskip\noindent\textbf{Class~1: Projective quadric cone ($\rk \overline{Q}_1 = 3$, unique vertex $V \in \PP^3(\F_p)$).}
+Choose projective coordinates with $V = (0:0:0:1)$ and $\overline{Q}_1 = XY - Z^2$.
+Every point of $\overline{Q}_1(\F_p) \setminus \{V\}$ lies on a unique ruling
+$\ell_s$ ($s \in \PP^1(\F_p)$), parametrized by $(s^2 : 1 : s : u)$ for
+$s \in \F_p$ and $(1 : 0 : 0 : u)$ for $s = \infty$ ($u \in \F_p$).
+Restricting $\overline{Q}_2$ to $\ell_s$ gives $A u^2 + B(s) u + C(s) = 0$.
+While the restriction to an individual ruling $\ell_s$ may vanish identically,
+the three coefficients $A, B(s), C(s)$ cannot all vanish identically as forms
+in the ruling parameter over $\overline{\F}_p$, because joint vanishing on the
+parametrization would force $\overline{Q}_1 \mid \overline{Q}_2$.
+Here $A = \overline{Q}_2(V)$ is constant, $B$ is homogeneous of degree $2$ on
+$\PP^1$, and $C$ is homogeneous of degree $4$ on $\PP^1$:
+\begin{itemize}[nosep,leftmargin=1.6em]
+  \item If $A \neq 0$, then $V \notin Z(\overline{Q}_2)$ and each of the
+  $p + 1$ rulings contains at most $2$ roots $u$, giving
+  $|\overline{Q}_1 \cap \overline{Q}_2| \le 2(p + 1) \le 3p + 1$.
+  \item If $A = 0$ and $B \not\equiv 0$, then $B$ has at most $2$ roots in
+  $\PP^1(\F_p)$ (contributing $\le p$ points each besides $V$), while each of
+  the remaining $\ge p - 1$ rulings has at most $1$ point besides $V$, giving
+  $|\overline{Q}_1 \cap \overline{Q}_2| \le 1 + 2p + (p - 1) = 3p$.
+  \item If $A = 0$ and $B \equiv 0$, then $C \not\equiv 0$ has at most $4$
+  roots in $\PP^1(\F_p)$. At most $3$ roots give
+  $|\overline{Q}_1 \cap \overline{Q}_2| \le 1 + 3p = 3p + 1$. Exactly $4$
+  distinct roots yield four rulings through $V$. If any ruling lies in
+  $H_\infty$, the affine count is at most $3p$; otherwise $V \in H_\infty$
+  gives~\textbf{(4P)} and $V \in \AAff^3(\F_p) \setminus \{0\}$
+  gives~\textbf{(4C)} (no three rulings are coplanar because their four
+  intersections with the smooth conic $\overline{Q}_1 \cap H_\infty$ contain
+  no three collinear points).
+\end{itemize}
+
+\smallskip\noindent\textbf{Class~2: Smooth hyperbolic quadric ($\rk \overline{Q}_1 = 4$, square determinant, $\overline{Q}_1 \cong \PP^1 \times \PP^1$).}
+Via the Segre isomorphism $([s_0:s_1], [t_0:t_1]) \mapsto [s_0 t_0 : s_0 t_1 : s_1 t_0 : s_1 t_1]$,
+$\overline{Q}_2$ restricts to a nonzero bihomogeneous $(2, 2)$-form $F(s, t)$.
+If $F$ has a repeated $\F_p$-rational ruling factor, say $L(s)^2$ (or
+symmetrically $M(t)^2$), then the residual form has bidegree $(0, 2)$ (resp.\
+$(2, 0)$), so the $\F_p$-rational zero set lies on at most three distinct
+rulings, yielding at most $(p + 1) + 2(p + 1) - 2 = 3p + 1$ projective points
+(and at most $3p$ affine points, since any ruling in $H_\infty$ contributes
+none). We may therefore assume that all $\F_p$-rational ruling factors of $F$
+are simple. Factoring out all $a \in \{0, 1, 2\}$ distinct $\F_p$-rational
+vertical rulings $L_i(s)$ and all $b \in \{0, 1, 2\}$ distinct horizontal
+rulings $M_j(t)$ leaves $G(s, t)$ of bidegree $(2 - a, 2 - b)$ containing no
+$\F_p$-ruling:
+\begin{itemize}[nosep,leftmargin=1.6em]
+  \item $(a, b) = (0, 0)$: each of the $p + 1$ choices of $s$ yields a nonzero
+  quadratic in $t$ ($\le 2$ roots), giving $\le 2(p + 1)$.
+  \item $(a, b) \in \{(1, 0), (0, 1)\}$: $1$ ruling ($p + 1$ points) plus at
+  most $2$ roots on each of the remaining $p$ rulings gives $\le 3p + 1$.
+  \item $(a, b) = (1, 1)$: $2p + 1$ points on the two rulings plus at most $1$
+  root on each of the remaining $p$ values of $s$ ($\deg_t G = 1$) gives
+  $\le 3p + 1$.
+  \item $(a, b) \in \{(2, 0), (0, 2)\}$: $G$ is univariate of degree $2$ with
+  no $\F_p$-roots, giving $2(p + 1)$.
+  \item $(a, b) \in \{(2, 1), (1, 2)\}$: impossible, since a degree-$1$
+  univariate form over $\F_p$ has an $\F_p$-root.
+  \item $(a, b) = (2, 2)$: $G$ is a nonzero constant, so
+  $\overline{Q}_1 \cap \overline{Q}_2$ consists of $2 + 2$ distinct rulings. If
+  any ruling lies in $H_\infty$, the affine count is at most $3p$; otherwise we
+  are in~\textbf{(2+2)}.
+\end{itemize}
+
+\smallskip\noindent\textbf{Class~3: Smooth elliptic quadric ($\rk \overline{Q}_1 = 4$, non-square determinant, $\overline{Q}_1 \cong Q^-(3,p)$).}
+Over any odd finite field $\F_p$, every nondegenerate ternary quadratic form is
+isotropic, so $\overline{Q}_1$ splits off a hyperbolic plane and is projectively
+equivalent to $W Z = X^2 - \epsilon Y^2$ for a non-square $\epsilon \in \F_p^\times$.
+Set $\F_{p^2} := \F_p(\omega)$ with $\omega^2 = \epsilon$ (so $\omega^p = -\omega$).
+Define $\psi \colon \PP^1(\F_{p^2}) \to Q^-(3, p)(\F_p)$ by
+\[
+  \psi(u + v\omega) \;:=\; (u : v : u^2 - \epsilon v^2 : 1) \quad (u, v \in \F_p),
+  \qquad \psi(\infty) \;:=\; (0 : 0 : 1 : 0).
+\]
+This is a bijection onto all $p^2 + 1$ points of $Q^-(3, p)(\F_p)$ (on $W = 0$,
+$X^2 - \epsilon Y^2 = 0$ forces $X = Y = 0$, leaving only $\psi(\infty)$).
+Passing to the $\F_{p^2}$-coordinates $U = X + \omega Y$, $V = X - \omega Y$,
+on $W = 1$ we have $U(\psi(s)) = s$, $V(\psi(s)) = s^p$, and
+$Z(\psi(s)) = U V = s^{p+1}$. Modulo $\overline{Q}_1 = W Z - U V$, every
+quadratic form $\overline{Q}_2$ is a unique $\F_{p^2}$-linear combination of
+the $9$ monomials $\{W^2, UW, U^2, VW, UV, UZ, V^2, VZ, Z^2\}$, which evaluate
+under $\psi(s)$ to the $9$ powers
+\[
+  s^0,\; s^1,\; s^2,\; s^p,\; s^{p+1},\; s^{p+2},\; s^{2p},\; s^{2p+1},\; s^{2p+2}
+  \;\in\; \F_{p^2}[s].
+\]
+For every odd prime $p \ge 3$, these $9$ exponents are strictly increasing
+($0 < 1 < 2 < p < p + 1 < p + 2 < 2p < 2p + 1 < 2p + 2$; verified at $p = 11$
+by \code{frobenius_qminus_11_exponents_ok}). Because $\overline{Q}_1 \nmid \overline{Q}_2$,
+at least one of the $9$ coefficients is nonzero, so
+$g(s) := \overline{Q}_2(\psi(s)) \in \F_{p^2}[s]$ is a nonzero univariate
+polynomial of degree at most $2p + 2$:
+\begin{itemize}[nosep,leftmargin=1.6em]
+  \item If $\psi(\infty) \notin Z(\overline{Q}_2)$, then $g$ has at most
+  $2p + 2$ roots in $\F_{p^2}$.
+  \item If $\psi(\infty) \in Z(\overline{Q}_2)$, then the $Z^2$-coefficient
+  vanishes, so $\deg g \le 2p + 1$, giving at most $1 + (2p + 1) = 2p + 2$
+  points in total.
+\end{itemize}
+Since $2p + 2 \le 3p + 1$ for all $p \ge 3$, this completes the proof.
+\end{proof}
+
+\begin{lemma}[Pure-Pigeonhole Restricted Sumsets and $330$-Subset Certificate in $\F_{11}$]
+\label{lem:pigeonhole}
+For any subset $A \subseteq \F_{11}$ and integer $k \ge 1$, let
+$k \rplus A := \{a_1 + \cdots + a_k : a_1, \dots, a_k \in A\text{ pairwise distinct}\}$.
+Whenever $|A| \ge 7$:
+\begin{enumerate}[label=\textup{(\roman*)},nosep,leftmargin=2em]
+  \item $|1 \rplus A| = |A| \ge 7$, $|2 \rplus A| = 11$, and $|3 \rplus A| \ge 5$
+  (pure pigeonhole).
+  \item In fact $|2 \rplus A| = |3 \rplus A| = 11$, and hence
+  $|c \rplus A| \ge 7$ for every $1 \le c \le |A| - 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i): $|1 \rplus A| = |A| \ge 7$ is immediate. For any $t \in \F_{11}$,
+partition $\F_{11}$ into $\{2^{-1} t\}$ and $5$ unordered pairs $\{x, t - x\}$
+($6$ parts); since $|A| \ge 7$, pigeonhole forces $A$ to contain both elements
+of some pair, so $t \in 2 \rplus A$ and $|2 \rplus A| = 11$. For $3 \rplus A$,
+fix $a_0 \in A$ and choose a subset $B \subseteq A \setminus \{a_0\}$ of exact
+cardinality $|B| = 6$; for every $t \in \F_{11} \setminus \{2b : b \in B\}$
+(exact cardinality $11 - 6 = 5$), $2^{-1} t \notin B$, so all $6$ elements of
+$B$ fall into the $5$ pairs $\{y, t - y\}$, giving $t \in 2 \rplus B$ and
+$a_0 + t \in 3 \rplus A$, whence $|3 \rplus A| \ge 5$.
+For~(ii), passing to a $7$-element subset $A' \subseteq A$, exhaustive
+verification over all $\binom{11}{7} = 330$ seven-subsets of $\F_{11}$
+(kernel-checked in Lean~4 as \code{all_330_subsets_f11_full}) establishes
+$|2 \rplus A'| = |3 \rplus A'| = 11$. Complementing inside $A$ gives
+$|c \rplus A| = |(|A| - c) \rplus A|$, so we may assume
+$1 \le c \le \lfloor |A|/2 \rfloor$. The bound holds for $c \in \{1, 2, 3\}$;
+for $c \ge 4$, fixing $c - 3$ elements of $A$ leaves
+$|A| - (c - 3) \ge c + 3 \ge 7$ elements for a restricted $3$-term sum, yielding
+$|c \rplus A| = 11 \ge 7$.
+\end{proof}
+
+\begin{lemma}[Lemma~B: Multiplicity-Free Intersection Bound in $\F_{11}^3$]
+\label{lem:B}
+Let $Q_1, Q_2 \in \F_{11}[x_1, x_2, x_3]$ satisfy the hypotheses of
+Theorem~\ref{thm:dichotomy} at $p = 11$, and let
+$T_1 \subseteq Z(Q_1) \cap Z(Q_2)$ be multiplicity-free with no nonempty
+zero-sum subsequence of length $\le 11$. Then $|T_1| \le 36$.
+\end{lemma}
+
+\begin{proof}
+Observe first that every affine line $L = v + \F_{11} u$ holds at most $10$
+elements of $T_1$, since $\sum_{t \in \F_{11}} (v + t u) = 11v + 0 \cdot u = 0$.
+We check every case of Theorem~\ref{thm:dichotomy} at $p = 11$:
+\begin{itemize}[nosep,leftmargin=1.6em]
+  \item \textbf{Non-four-line intersection:}
+  $|T_1| \le 3(11) + 1 = 34 \le 36$.
+
+  \item \textbf{Case~(4P) (four parallel affine lines $v_i + \F_{11} e_3$, $v_i \in \F_{11}^2 \setminus \{0\}$):}
+  Here $v_i \neq 0$ because $Q_1(0) = 1$. Suppose $|T_1| = \sum_{i=1}^4 a_i \ge 37$,
+  where $a_i := |A_i| \le 10$ is the cardinality on line~$i$. Then every
+  $a_i \ge 7$. The multiset $v_1^{a_1 - 1} v_2^{a_2 - 1} v_3^{a_3 - 1} v_4^{a_4 - 1}$
+  in $\F_{11}^2 \setminus \{0\}$ has length $\sum_{i=1}^4 (a_i - 1) \ge 33 \ge 31 = \etaconst(C_{11}^2)$
+  (Theorem~\ref{thm:base}(iv)), yielding integers $0 \le c_i \le a_i - 1$ with
+  $1 \le \sum c_i \le 11$ and $\sum c_i v_i = 0$. Since $v_i \neq 0$ and
+  $c_i \le 9 < 11$, at least two $c_i$ are nonzero (say $c_1, c_2 \ge 1$). By
+  Lemma~\ref{lem:pigeonhole}(ii), $|c_1 \rplus A_1| \ge 7$ and
+  $|c_2 \rplus A_2| \ge 7$, so pigeonhole ($7 + 7 = 14 > 11$) gives
+  $(c_1 \rplus A_1) + (c_2 \rplus A_2) = \F_{11}$. Picking arbitrary distinct
+  elements for any other nonzero $c_i$, we hit $0$ in the third coordinate,
+  producing a zero-sum of length $\sum c_i \le 11$, contradiction. Thus
+  $|T_1| \le 36$.
+
+  \item \textbf{Case~(4C) (four concurrent cone rulings $V + \F_{11} u_i$, no three coplanar):}
+  Write the punctured rulings as $V + A_i u_i$ ($A_i \subseteq \F_{11}^\times$,
+  $|A_i| \le 10$). If three of them satisfy $|A_i| \ge 7$ (say $i = 1, 2, 3$),
+  then $\{u_1, u_2, u_3\}$ is a basis of $\F_{11}^3$; writing
+  $-6 V = \alpha_1 u_1 + \alpha_2 u_2 + \alpha_3 u_3$ and applying
+  $|2 \rplus A_i| = 11$ (Lemma~\ref{lem:pigeonhole}(i)) independently to each
+  coordinate yields a $6$-term zero-sum, contradiction. Hence at most two
+  punctured rulings have $\ge 7$ elements, giving
+  $|T_1| \le 1 + 10 + 10 + 6 + 6 = 33 \le 36$.
+
+  \item \textbf{Case~(2+2) (two rulings $L_1, L_2$ of family~1 and $M_1, M_2$ of family~2 on $\overline{Q}_1 \cong \PP^1 \times \PP^1$):}
+  Since $\rk \overline{Q}_1 = 4$, the intersection $\overline{Q}_1 \cap H_\infty$
+  has rank $2$ or $3$:
+  \begin{enumerate}[label=\textup{(\alph*)},nosep,leftmargin=1.8em]
+    \item \emph{Hyperbolic paraboloid ($\overline{Q}_1 \cap H_\infty = \ell_\infty^{(1)} \cup \ell_\infty^{(2)}$, two lines meeting at $P_\infty$):}
+    The two rulings $L_1, L_2$ meet $H_\infty$ at distinct points
+    $p_1, p_2 \in \ell_\infty^{(2)} \setminus \{P_\infty\}$, and $M_1, M_2$
+    meet $H_\infty$ at distinct points $q_1, q_2 \in \ell_\infty^{(1)} \setminus \{P_\infty\}$.
+    No three of $\{p_1, p_2, q_1, q_2\}$ are collinear in $H_\infty$, so every
+    triple of ruling directions is a basis of $\F_{11}^3$. Partitioning the
+    $40$ affine points into four disjoint half-open sides
+    $S_1 = L_1 \setminus \{P_{11}\}$, $S_2 = M_1 \setminus \{P_{21}\}$,
+    $S_3 = L_2 \setminus \{P_{22}\}$, $S_4 = M_2 \setminus \{P_{12}\}$
+    (where $P_{ij} = L_i \cap M_j$), $6$-term pigeonhole decoupling
+    ($|2 \rplus A| = 11$) forces at most two sides to hold $\ge 7$ points of
+    $T_1$, giving $|T_1| \le 10 + 10 + 6 + 6 = 32 \le 36$.
+    \item \emph{Smooth $Q^+(3, 11)$ (smooth conic $C_\infty = \overline{Q}_1 \cap H_\infty$, no three points collinear):}
+    Let $p_i = L_i \cap C_\infty$ ($p_1 \neq p_2$) and $q_j = M_j \cap C_\infty$
+    ($q_1 \neq q_2$).
+    \begin{itemize}[nosep,leftmargin=1.4em]
+      \item \emph{Four distinct directions ($|\{p_1, p_2\} \cap \{q_1, q_2\}| = 0$):}
+      Every triple of directions is a basis; the same four-side partition gives
+      $|T_1| \le 32 \le 36$.
+      \item \emph{Three distinct directions ($p_1 = q_1$):}
+      Here $L_1 \parallel M_1$ (direction $u_1$), $L_2$ has direction $u_2$,
+      $M_2$ has direction $u_3$, and $\{u_1, u_2, u_3\}$ is a basis. Partition
+      the $41$ affine points into $S_1 = L_1 \setminus \{P_{12}\}$,
+      $S_2 = M_1 \setminus \{P_{21}\}$, $S_3 = L_2 \setminus \{P_{22}\}$, and
+      $S_4 = M_2$ (each holding $\le 10$ points of $T_1$). If
+      $|T_1 \cap S_3| \ge 7$ and $|T_1 \cap S_4| \ge 7$, $6$-term decoupling
+      with $(S_1, S_3, S_4)$ and $(S_2, S_3, S_4)$ forces
+      $|T_1 \cap S_1| \le 6$ and $|T_1 \cap S_2| \le 6$ ($|T_1| \le 32$);
+      otherwise one of $S_3, S_4$ has $\le 6$ points ($|T_1| \le 36$).
+      \item \emph{Two distinct directions ($p_1 = q_1$ and $p_2 = q_2$):}
+      Here $L_1 \parallel M_1$ (direction $u_1$) and $L_2 \parallel M_2$
+      (direction $u_2$). The pairs $L_1 \cup M_2$ and $M_1 \cup L_2$ span
+      parallel planes $\Pi_1 = \{z = c_1\}$ and $\Pi_2 = \{z = c_2\}$ in linear
+      coordinates with $u_1 = e_1, u_2 = e_2$. Since a plane cannot contain
+      three distinct lines of the smooth quadric $\overline{Q}_1$, $c_1 \neq c_2$.
+      Write $P_{12} = (a, b, c_1)$ and $P_{21} = (a', b', c_2)$. Partition
+      $T_1$ into its intersections with the four pairwise disjoint sets
+      $L_1 \setminus \{P_{12}\}$, $M_2$, $M_1 \setminus \{P_{21}\}$, and $L_2$
+      (of geometric sizes $10, 11, 10, 11$, each holding at most $10$ points of
+      $T_1$), and let $A_1, A_2, A_3, A_4 \subseteq \F_{11}$ be the corresponding
+      parameter sets measured from the respective crossing points along
+      $e_1, e_2, e_1, e_2$. Suppose $|T_1| \ge 37$, so every $|A_i| \ge 7$.
+      Choosing $k_i$ distinct elements from $A_i$ with sum $S_i$ and setting
+      $u := k_1 + k_2$, $v := k_3 + k_4$, the three zero-sum equations are
+      \[
+        S_1 + S_3 = -ua - va', \qquad S_2 + S_4 = -ub - vb', \qquad u c_1 + v c_2 = 0.
+      \]
+      If $c_1 = 0$, taking $(2, 2, 0, 0)$ and applying $|2 \rplus A_i| = 11$
+      solves all three equations (and symmetrically if $c_2 = 0$). Otherwise
+      $c_1, c_2 \neq 0$, and $r := -c_1 / c_2 \in \{1, \dots, 9\}$ (since
+      $c_1 \neq c_2 \implies r \not\equiv 10$), so the third equation is
+      $r u \equiv v \pmod{11}$, while the first two equations use disjoint
+      choices and can be solved independently. For each $1\le r\le9$,
+      Table~\ref{tab:twodir} gives $k_i\in\{1,2,3\}$ satisfying the congruence
+      with size sums $\ge12>11$ on both coordinates. Thus a zero-sum exists,
+      a contradiction. The Lean check \code{two_dir_all_9_pigeonhole} uses
+      $\sum k_i\le11$. Direct addition gives $\sum k_i\le9$. Thus $|T_1|\le36$. \qedhere
+    \end{itemize}
+  \end{enumerate}
+\end{itemize}
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\caption{Explicit pure-pigeonhole witnesses $(k_1, k_2, k_3, k_4)$ for all nine
+ratios $r = -c_1/c_2 \in \{1, \dots, 9\}$ in the two-direction (2+2) subcase of
+Lemma~\ref{lem:B}, using $\mathrm{ph}(1) = 7$, $\mathrm{ph}(2) = 11$,
+$\mathrm{ph}(3) = 5$ (Lemma~\ref{lem:pigeonhole}(i)).}
+\label{tab:twodir}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$r$ & $(k_1, k_2, k_3, k_4)$ & $r(k_1+k_2) \bmod 11$ & $k_3 + k_4$ & $\sum k_i$ & $(\mathrm{ph}(k_1)+\mathrm{ph}(k_3),\; \mathrm{ph}(k_2)+\mathrm{ph}(k_4))$ \\
+\midrule
+$1$ & $(1, 1, 1, 1)$ & $2$ & $2$ & $4$ & $(14, 14)$ \\
+$2$ & $(1, 1, 2, 2)$ & $4$ & $4$ & $6$ & $(18, 18)$ \\
+$3$ & $(1, 1, 3, 3)$ & $6$ & $6$ & $8$ & $(12, 12)$ \\
+$4$ & $(2, 2, 2, 3)$ & $5$ & $5$ & $9$ & $(22, 16)$ \\
+$5$ & $(1, 2, 2, 2)$ & $4$ & $4$ & $7$ & $(18, 22)$ \\
+$6$ & $(2, 2, 1, 1)$ & $2$ & $2$ & $6$ & $(18, 18)$ \\
+$7$ & $(1, 1, 1, 2)$ & $3$ & $3$ & $5$ & $(14, 18)$ \\
+$8$ & $(1, 1, 2, 3)$ & $5$ & $5$ & $7$ & $(18, 12)$ \\
+$9$ & $(2, 2, 1, 2)$ & $3$ & $3$ & $7$ & $(18, 22)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Two-Stage Reserve-and-Absorb at \texorpdfstring{$p = 11$}{p = 11}: Proof of Theorem~\ref{thm:s14-p11}}
+\label{sec:p11}
+
+\begin{proof}[Proof of Theorem~\ref{thm:s14-p11}]
+Set $p = 11$, $r = 3$, $s = \min(r, p - 3 - 2r) = 2$, $N = 142$,
+$m_1 = 2r + s + 2 = 10$, $m_2 = 2p - 4 - 2r - s = 10$, and
+$k_0 = p - m_1 = 1$. Suppose for contradiction that $S$ is a sequence of length
+$N = 142$ over $C_{11}^3$ with no nonempty zero-sum subsequence of length
+$\le 14$ (in particular $0 \notin S$). Every affine hyperplane not containing
+$0$ holds at most $4p - 4 = 40$ terms of $S$ by Theorem~\ref{thm:base}(iv).
+
+\smallskip\noindent\textbf{Preliminary extraction (Step~1a, Step~1b, Case~A).}
+Greedily extract up to $s = 2$ disjoint $\Phi_2(0)$-blocks $A_1, A_2 \subseteq S$
+(size $\le 10$, giving $1 - H_u \in J^3$):
+\begin{itemize}[nosep,leftmargin=1.6em]
+  \item \emph{Step~1a fails at $i \in \{1, 2\}$:} Leaving
+  $S_1 = S \setminus \bigsqcup_{u < i} A_u$ with $\Phi_2(0) \notin \vspan \Phi_2(S_1)$,
+  greedily extract $r - i + 1$ disjoint $\Phi_1(0)$-blocks $C_t \subseteq S_1$
+  (size $\le 4$, $1 - G_t \in J^2$). Hyperplane failure cannot occur because
+  $10(i - 1) + 4(r - i) + 40 \le 54 < 142$. Thus all $r - i + 1$ blocks succeed,
+  forming $\Pi \in J^{d_0}$ ($d_0 = 2r + i - 1 \in \{6, 7\}$) consuming at most
+  $P_0 = 10(i - 1) + 4(r - i + 1) \in \{12, 18\}$ elements, leaving $R$ with
+  $\Phi_2(0) \notin \vspan \Phi_2(R)$ and target counts
+  $(M_1, M_2) = (2r + i + 1,\, 2p - 3 - 2r - i) \in \{(8, 12), (9, 11)\}$.
+  \item \emph{All $A_1, A_2$ succeed:} Greedily extract $r - s = 1$ block $C_1$
+  spanning $\Phi_1(0)$ (size $\le 4$); hyperplane failure is impossible since
+  $20 + 40 = 60 < 142$. Put $\Pi := (1 - H_1)(1 - H_2)(1 - G_1) \in J^8$
+  (consuming $P_0 \le 24$ elements) and $S' := S \setminus (A_1 \sqcup A_2 \sqcup C_1)$.
+  Now test whether $\Phi_2(0) \in \vspan \Phi_2(S')$:
+  \begin{itemize}[nosep,leftmargin=1.4em]
+    \item \emph{Case~A ($\Phi_2(0) \in \vspan \Phi_2(S')$):} Extract one
+    $\Phi_2(0)$-block $B_1$ (size $\le 10$, $1 - F_1 \in J^3$), then $m_1 = 10$
+    disjoint $\Phi_1(0)$-blocks $E_1, \dots, E_{10}$ (size $\le 4$,
+    $1 - G'_t \in J^2$). Hyperplane failure is impossible since
+    $24 + 10 + 4(9) + 40 = 110 < 142$, while full extraction consumes at most
+    $24 + 10 + 40 = 74 \le 142$ terms and yields the direct product
+    $\Pi (1 - F_1) \prod_{t=1}^{10}(1 - G'_t) \in J^{8 + 3 + 20} = J^{31} = 0$
+    over $14$ disjoint blocks, whose $[0]$-coefficient gives a nonempty
+    zero-sum of length $\le 14$, contradiction!
+    \item \emph{Case~B ($k = 0$ unique, $\Phi_2(0) \notin \vspan \Phi_2(S')$):}
+    Because $k_0 = 1$, $k = 0$ is the unique Case~B branch! Put $R := S'$,
+    $P_0 = 24$, $M_1 = 10$, $M_2 = 10$, $d_0 = 8$.
+  \end{itemize}
+\end{itemize}
+All Step~1a-hp, Step~1b-hp, and Case~A inequalities are verified by
+\code{stage0_and_caseA_f11_ok}. In all three remaining quadric branches
+(Table~\ref{tab:branches}), we have $\Phi_2(0) \notin \vspan \Phi_2(R)$,
+$M_1 + M_2 + 1 = 21 = 2p - 1$, $d_0 + 2 M_1 + 3(11 - M_1) = 31 = 3p - 2$,
+$4 \le M_1 \le 10 = p - 1$ (so all $M_1$ zero-seeded $\Phi_1$-blocks are
+completely unoccupied, with zero Steinitz exchanges), and $|R| \ge 142 - P_0 \ge 118$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Parameters of the three quadric branches entering Two-Stage
+Reserve-and-Absorb at $p = 11, r = 3, s = 2, N = 142$.}
+\label{tab:branches}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Branch & $P_0$ & $M_1$ & $M_2$ & $d_0$ & $|R| \ge 142 - P_0$ & $\min |T_{1,\mathrm{rem}}|$ \\
+\midrule
+\code{Step1a_i1} & $12$ & $8$ & $12$ & $6$ & $130 > 111$ & $38 > 36$ \\
+\code{Step1a_i2} & $18$ & $9$ & $11$ & $7$ & $124 > 111$ & $41 > 36$ \\
+\code{CaseB_k0} & $24$ & $10$ & $10$ & $8$ & $118 > 111$ & $44 > 36$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\smallskip\noindent\textbf{Stage~1 (First quadric reserve).}
+Because $\Phi_2(0) \notin \vspan \Phi_2(R)$, a separating functional defines a
+polynomial $Q_1 \in \F_{11}[x_1, x_2, x_3]$ of degree $\le 2$ with $Q_1(0) = 1$
+and $R \subseteq Z(Q_1)$, and $\dim \vspan \Phi_2(R) \le 9$. Since
+$|R| \ge 118 > 80$, Lemma~\ref{lem:geom-red} guarantees that $Q_1$ is
+geometrically irreducible of degree $2$. Since $|R| \ge 118 > 111$,
+Lemma~\ref{lem:A} forces an element $a_1 \in R$ of multiplicity at least $2$.
+Reserve two labelled copies $a_1^{(1)}, a_1^{(2)}$ and set
+$T_1 := R \setminus \{a_1^{(1)}, a_1^{(2)}\}$.
+
+Greedily peel up to $M_2 - 1$ disjoint full $\Phi_2$-bases
+$B'_1, B'_2, \dots$ of the current remainder of $T_1$ (each of size $\le 9$)
+as long as $\Phi_2(a_1)$ lies in the current $\Phi_2$-span. If all $M_2 - 1$
+bases succeed, greedily peel up to $M_1$ disjoint zero-seeded $\Phi_1$-bases
+$D_1, \dots, D_{M_1}$ of $\{0\} \cup T_{\mathrm{curr}}$ (size $\le 3$ fresh
+terms each) as long as $\Phi_1(a_1)$ lies in the current augmented $\Phi_1$-span:
+\begin{enumerate}[label=\textup{(1.\arabic*)},nosep,leftmargin=2.4em]
+  \item \emph{Stage~1 success:} All $M_2 - 1$ $\Phi_2$-bases and all $M_1$
+  $\Phi_1$-bases span $a_1$. Together with the two singletons
+  $\{a_1^{(1)}\}, \{a_1^{(2)}\}$ ($|Z| = 2$), these form $21$ disjoint blocks
+  targeting $a_1$ with $M_1 \le 10$ padded zeros. By Lemma~\ref{lem:esymm},
+  $(e_{11} - 1)\Pi \in J^{d_0 + 2M_1 + 3(11 - M_1)} = J^{31} = 0$, and reading
+  the $[0]$-coefficient of $e_{11}\Pi = \Pi$ gives a nonempty zero-sum in $S$
+  of length $\le 14$ (every monomial chooses $11$ block slots, at most $M_1 \le 10$
+  of which can be padded zeros, plus at most $3$ terms from $\Pi$). At most
+  $P_0 + 2 + 9(M_2 - 1) + 3M_1 = 137 \le 142$ terms are used, a contradiction.
+  \item \emph{Stage~1 linear failure at block $t \in \{1, \dots, M_1\}$:}
+  Then $\{0\} \cup T_{\mathrm{rem}}$ lies in a $2$-dimensional linear subspace
+  $H_0 \subset \F_{11}^3$ avoiding $a_1$. On $H_0$, degree-$\le 2$ polynomials
+  have dimension $\binom{2+2}{2} = 6$, and $\Phi_2(0) \notin \vspan \Phi_2(R)$
+  drops this to $\dim \vspan \Phi_2(T_{\mathrm{rem}}) \le 5$, while
+  $\dim \vspan \Phi_1(\{0\} \cup T_{\mathrm{rem}}) \le 3$. Abandon $a_1$: peel
+  one final $\Phi_2$-basis of size $\le 5$ (completing $M_2$ degree-$3$ blocks)
+  and $M_1 - t + 1$ zero-seeded $\Phi_1$-bases of size $\le 2$ each, plus one
+  singleton $b_* \in T_{\mathrm{end}}$. Every earlier basis was a full basis of
+  its contemporaneous remainder containing $b_*$, so all $21$ blocks represent
+  $b_*$ ($|Z| = 1$). Conservatively charging the two unused copies of $a_1$,
+  total elements consumed are
+  $P_0 + 2 + 9(M_2 - 1) + 3(t - 1) + 5 + 2(M_1 - t + 1) + 1 \le 142$,
+  contradiction.
+\end{enumerate}
+
+\smallskip\noindent\textbf{Stage~2 (Stage~1 quadric failure at $j_1 \in \{1, \dots, M_2 - 1\}$).}
+Let $T_{1,\mathrm{rem}} := T_1 \setminus (B'_1 \sqcup \cdots \sqcup B'_{j_1 - 1})$.
+Then $\Phi_2(a_1) \in \vspan \Phi_2(R) \setminus \vspan \Phi_2(T_{1,\mathrm{rem}})$,
+while $\Phi_2(0) \notin \vspan \Phi_2(R)$. Hence $\Phi_2(0)$ and $\Phi_2(a_1)$
+are linearly independent modulo $\vspan \Phi_2(T_{1,\mathrm{rem}})$. Therefore:
+(a) $\dim \vspan \Phi_2(T_{1,\mathrm{rem}}) \le 8$;
+(b) there exists a degree-$\le 2$ polynomial $Q_2 \in \F_{11}[x_1, x_2, x_3]$
+with $Q_2(0) = 0$, $Q_2(a_1) = 1$ (hence $Q_2 \not\equiv 0$ and $Q_1 \nmid Q_2$),
+and $T_{1,\mathrm{rem}} \subseteq Z(Q_1) \cap Z(Q_2)$; and
+(c) $|T_{1,\mathrm{rem}}| \ge 142 - P_0 - 2 - 9(j_1 - 1) \ge 38 > 36$ across all
+three branches (Table~\ref{tab:branches}).
+By Lemma~\ref{lem:B}, $T_{1,\mathrm{rem}}$ contains an element $a_2$ of
+multiplicity at least $2$ (automatically $a_2 \neq 0$ and $a_2 \neq a_1$ since
+$Q_2(a_2) = 0 \neq 1 = Q_2(a_1)$). Reserve two labelled copies
+$a_2^{(1)}, a_2^{(2)}$ and set
+$T_2 := T_{1,\mathrm{rem}} \setminus \{a_2^{(1)}, a_2^{(2)}\}$.
+
+Greedily peel up to $M_2 - j_1$ disjoint full $\Phi_2$-bases $B''_1, B''_2, \dots$
+of the current remainder of $T_2$ (size $\le 8$ each) while $\Phi_2(a_2)$
+remains spanned. If all $M_2 - j_1$ bases succeed, peel up to $M_1$ disjoint
+zero-seeded $\Phi_1$-bases $D_1, \dots, D_{M_1}$ while $\Phi_1(a_2)$ remains
+spanned, \textbf{absorbing $a_1^{(1)}, a_1^{(2)}$ into the first two blocks}:
+seed $D_1$ with $\{0, a_1^{(1)}\}$ and $D_2$ with $\{0, a_1^{(2)}\}$ (since
+$a_1 \neq 0$, $\{\Phi_1(0), \Phi_1(a_1)\}$ has dimension $2$, so each of
+$D_1, D_2$ requires at most $2$ fresh terms from $T_2$), and seed
+$D_3, \dots, D_{M_1}$ with $\{0\}$ ($\le 3$ fresh terms each).
+Specifically, at each linear block we test whether $\Phi_1(a_2)$ lies in the
+span of $\Phi_1$ applied to the prescribed seeds together with the current
+unused remainder; on success, we extend the seeds to a full basis of that
+entire span. Upon any switch to a new target, all representation coefficients
+are recomputed anew: the surviving final singleton remained in the unused
+remainder at every preceding step, so its image lies in the span of every
+earlier basis, while any unused reserved copies are discarded (already charged
+in the budget).
+\begin{enumerate}[label=\textup{(2.\arabic*)},nosep,leftmargin=2.4em]
+  \item \emph{Stage~2 success:} We have $(j_1 - 1) + (M_2 - j_1) = M_2 - 1$
+  degree-$3$ blocks (every earlier $B'_i$ spanned $T_{1,\mathrm{rem}} \ni a_2$),
+  $M_1$ degree-$2$ blocks (absorbing $a_1^{(1)}, a_1^{(2)}$), and the two
+  singletons $\{a_2^{(1)}\}, \{a_2^{(2)}\}$ ($|Z| = 2$), targeting $a_2$. Total
+  elements consumed:
+  $P_0 + 4 + 9(j_1 - 1) + 8(M_2 - j_1) + (3M_1 - 2) \le 136 \le 142$,
+  contradiction.
+  \item \emph{Stage~2 linear failure at block $t \in \{1, \dots, M_1\}$:}
+  Then $\{0\} \cup T_{2,\mathrm{rem}}$ lies in a $2$-dimensional linear
+  subspace $H_0$ avoiding $a_2$, so $\dim \vspan \Phi_2(T_{2,\mathrm{rem}}) \le 5$
+  and $\dim \vspan \Phi_1(\{0\} \cup T_{2,\mathrm{rem}}) \le 3$. Abandon $a_2$:
+  peel one final $\Phi_2$-basis (size $\le 5$) and $M_1 - t + 1$ zero-seeded
+  $\Phi_1$-bases (seeded with $\{0\}$ only, size $\le 2$ each), plus one
+  singleton $b_* \in T_{2,\mathrm{end}}$. Any already-built block $D_u$
+  ($u < t$) was a full basis of its contemporaneous remainder containing $b_*$,
+  and fresh terms used before failure are at most
+  $\mathrm{usedLin}(t) = 2 \min(2, t - 1) + 3 \max(0, t - 3)$. Total elements
+  consumed:
+  $P_0 + 4 + 9(j_1 - 1) + 8(M_2 - j_1) + \mathrm{usedLin}(t) + 5 + 2(M_1 - t + 1) + 1 \le 141 \le 142$,
+  contradiction.
+  \item \emph{Stage~2 quadric failure at $j_2 \in \{1, \dots, M_2 - j_1\}$:}
+  Let $T_{2,\mathrm{rem}}$ be the remainder after $B''_1, \dots, B''_{j_2 - 1}$.
+  Because $\Phi_2(a_2)$ belongs to
+  $\vspan \Phi_2(T_{1,\mathrm{rem}}) \setminus \vspan \Phi_2(T_{2,\mathrm{rem}})$,
+  we have $\dim \vspan \Phi_2(T_{2,\mathrm{rem}}) \le 7$. Abandon $a_2$: peel
+  $M_2 - j_1 - j_2 + 2$ additional full $\Phi_2$-bases from $T_{2,\mathrm{rem}}$
+  (size $\le 7$ each, completing $(j_1 - 1) + (j_2 - 1) + (M_2 - j_1 - j_2 + 2) = M_2$
+  degree-$3$ blocks), \textbf{absorb all four reserved copies}
+  $a_1^{(1)}, a_1^{(2)}, a_2^{(1)}, a_2^{(2)}$ into four distinct free
+  zero-seeded $\Phi_1$-blocks $D_1, \dots, D_4$ (valid since $M_1 \ge 8 \ge 4$
+  and $a_1, a_2 \neq 0$, using at most $3M_1 - 4$ fresh terms across all $M_1$
+  blocks), and keep one singleton $b_* \in T_{2,\mathrm{end}}$. All $21$ blocks
+  represent $b_*$ ($|Z| = 1$). Total elements consumed:
+  $P_0 + 4 + 9(j_1 - 1) + 8(j_2 - 1) + 7(M_2 - j_1 - j_2 + 2) + (3M_1 - 4) + 1 \le 141 \le 142$,
+  contradiction!
+\end{enumerate}
+The Lean~4 theorem \code{two_stage_reserve_absorb_branch_ok} certifies, across
+all three branches and all valid $(j_1, j_2, t)$, the required ceiling $142$ and
+strict remainder inequalities ($> 111$ and $> 36$), while the tighter
+intermediate maxima ($137, 136, 141$) follow by direct arithmetic and are
+checked in \code{certify_53a_world_record.py}. This proves
+$\sconst_{\le 14}(C_{11}^3) \le 142$.
+
+Finally, starting from $\dav_1(C_{11}^3) = 31$, $\dav_2(C_{11}^3) \le 47$, and
+$\sconst_{\le 16}(C_{11}^3) \le 63$ (Theorem~\ref{thm:base}), five iterations
+of Lemma~\ref{lem:fs}(ii) at $L = 16$ give $\dav_7(C_{11}^3) \le 127$.
+Applying $\sconst_{\le 14}(C_{11}^3) \le 142$, together with Eriksson's
+Theorem~3.3~(I1) at $r = 2, 1, 0$ ($\sconst_{\le 13} \le 153$,
+$\sconst_{\le 12} \le 161$, $\etaconst(C_{11}^3) \le 173$), yields
+\[
+  \dav_8 \le \max(127 + 14, 141) = 141,\;\;
+  \dav_9 \le \max(141 + 13, 152) = 154,\;\;
+  \dav_{10} \le \max(154 + 12, 160) = 166.
+\]
+Since $166 + 11 = 177 \ge 173 - 1$, Lemma~\ref{lem:fs}(iii) stabilizes at
+$k_0 = 10$ with $A(11) = 166 - 110 = 56$ and $c(11) = 56 - 20 = 36$ (formally
+checked as \code{ladder_p11_A56}).
+\end{proof}
+
+\section{Import-Free Proof of \texorpdfstring{$\etaconst(C_7^3) \le 94$}{eta(C7\textasciicircum 3) <= 94}: Proof of Theorem~\ref{thm:eta7-94}}
+\label{sec:eta7}
+
+For $m \in \{1, \dots, 6\}$, let $f(7, m)$ denote the maximum length of a
+short-zero-free sequence over $\F_7^2 \setminus \{0\}$ placing at most $m$
+terms on each of the $8$ one-dimensional subspaces (lines through $0$) of
+$\F_7^2$. By Theorem~\ref{thm:base}(iv), $\etaconst(C_7^2) = 19$, so
+$f(7, 6) \le 18$.
+
+\begin{lemma}[Two-Dimensional Line-Multiplicity Invariants and Mult-$6$ Structure in $\F_7^2$]
+\label{lem:2d-f7}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},nosep,leftmargin=2em]
+  \item $f(7, 1) = 7$, $f(7, 2) = 11$, $f(7, 3) = 12$, $f(7, 4) = 14$, and
+  $f(7, 5) = 15$.
+  \item In $\F_7^\times$, the only length-$6$ zero-sum-free sequences are $g^6$
+  ($g \in \F_7^\times$).
+  \item Let $H$ be a short-zero-free sequence over $\F_7^2 \setminus \{0\}$
+  containing $(0, 1)^6$, and put $w := |H \setminus \ell_0| \le 12$ where
+  $\ell_0 = \F_7 (0, 1)$. If $H \setminus \ell_0$ contains no vector of
+  multiplicity $6$, then $w \le 10$ (so $w = 11$ forces at least one additional
+  multiplicity-$6$ vector). Moreover, every valid slice with $w = 12$ contains
+  two additional distinct multiplicity-$6$ vectors.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All three parts are exact finite searches over the $8$ lines of $\F_7^2$ using
+$49$-bit length-stratified sumset masks (verified in
+\code{certify_53a_world_record.py}). For~(i), we compute the exact maximum at
+each exact maximum line weight $m \in \{1, \dots, 5\}$ and take the cumulative
+maximum (which is already increasing). Because $\mathrm{GL}_2(\F_7)$ acts
+$2$-transitively on the $8$ lines through $0$ and scales two distinct lines
+independently by $\F_7^\times$, we normalize the heaviest line to
+$\ell_0 = \F_7(0, 1)$ (weight $m$) and the second-heaviest line to
+$\ell_1 = \F_7(1, 0)$ (weight $m_2 \le m$), reducing their $1$-dimensional
+zero-sum-free patterns to canonical $\F_7^\times$-orbit representatives;
+exhaustive branch-and-bound certifies $f(7, 1..5) = (7, 11, 12, 14, 15)$.
+Part~(ii) follows directly from the $1$-dimensional exhaustive search. For~(iii),
+using the $\mathrm{GL}_2(\F_7)$-stabilizer of
+$(0, 1)^6$ (which acts transitively on the remaining $7$ lines and scales a
+chosen second line freely by $\F_7^\times$), exhaustive search establishes
+$w \le 10$ whenever all other lines have weight $\le 5$; for $w = 12$, mapping
+the forced second multiplicity-$6$ vector to $(1, 0)^6$ and searching all
+remaining $6$-term configurations across the other $6$ lines finds zero
+non-mult-$6$ solutions.
+\end{proof}
+
+\begin{lemma}[$\PP^2(\F_7)$ Nine-Arc Parity Lemma]
+\label{lem:9arc}
+Among any $9$ pairwise non-collinear vectors $v_0, \dots, v_8 \in \F_7^3 \setminus \{0\}$,
+at least three are coplanar.
+\end{lemma}
+
+\begin{proof}
+The vectors $v_0, \dots, v_8$ define $9$ distinct points $P_0, \dots, P_8$ in
+the projective plane $\PP^2(\F_7)$ (which has $7^2 + 7 + 1 = 57$ points, with
+$8$ lines through every point). Suppose for contradiction that no three of
+$P_0, \dots, P_8$ are collinear. Then for each $P_i$, the $8$ lines through
+$P_i$ must contain the remaining $8$ points with at most one per line, hence
+every line meeting $\{P_0, \dots, P_8\}$ meets it in exact cardinality $2$.
+Choose any point $Q \in \PP^2(\F_7) \setminus \{P_0, \dots, P_8\}$ ($57 > 9$).
+Every line through $Q$ intersects $\{P_0, \dots, P_8\}$ in either $0$ or $2$
+points, forcing $9 = \sum_{\ell \ni Q} |\ell \cap \{P_0, \dots, P_8\}|$ to be
+even, contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eta7-94}]
+Suppose for contradiction that $S$ is a short-zero-free sequence over $C_7^3$
+of length $|S| \ge 94$ (in particular $0 \notin S$). Let
+$m := \max_\ell |S \cap \ell| \in \{1, \dots, 6\}$ be the maximum weight on any
+$1$-dimensional subspace $\ell \subset \F_7^3$, attained at $\ell_0$.
+Partitioning $S \setminus \ell_0$ across the $8$ planes $H_1, \dots, H_8$
+containing $\ell_0$ gives $|S| \le m + 8(f(7, m) - m)$. By
+Lemma~\ref{lem:2d-f7}(i):
+\[
+  m = 1, 2, 3, 4, 5 \;\implies\; |S| \le 49,\, 74,\, 75,\, 84,\, 85 \text{ respectively} \;<\; 94.
+\]
+Hence $m = 6$, and by Lemma~\ref{lem:2d-f7}(ii), $S \cap \ell_0 = v_0^6$ for
+some $v_0 \in \ell_0 \setminus \{0\}$. Set
+$w_i := |S \cap (H_i \setminus \ell_0)| \le 12$, $a := |\{i : w_i = 12\}|$, and
+$b := |\{i : w_i = 11\}|$. Then
+\[
+  88 \;\le\; |S| - 6 \;=\; \sum_{i=1}^8 w_i \;\le\; 12a + 11b + 10(8 - a - b)
+  \;=\; 80 + 2a + b \;\implies\; 2a + b \;\ge\; 8.
+\]
+By Lemma~\ref{lem:2d-f7}(iii), $S$ contains at least $1 + 2a + b \ge 9$
+distinct multiplicity-$6$ vectors $v_0, v_1, \dots, v_8 \in \F_7^3 \setminus \{0\}$.
+No two lie on the same line (each line holds $\le 6$ terms), so
+Lemma~\ref{lem:9arc} yields three coplanar vectors (after relabelling, say
+$v_0, v_1, v_2$).
+Because a plane holds at most $18$ terms (hence at most $3$ multiplicity-$6$
+vectors), some fourth vector $v_3$ lies outside $\vspan(v_0, v_1, v_2)$.
+
+Since $v_0, v_1, v_2$ are coplanar and pairwise non-collinear, $\{v_1, v_3, v_0\}$
+is a basis of $\F_7^3$. Applying $T \in \mathrm{GL}_3(\F_7)$ sending
+$(v_1, v_3, v_0) \mapsto (e_1, e_2, e_3)$ maps $v_2$ to $(a, 0, b)$ with
+$a, b \in \F_7^\times$. Exactly $15$ pairs $(a, b)$ survive short-zero-freeness
+alongside $\{e_1^6, e_2^6, e_3^6\}$. Choosing any ordered basis pair from the
+three coplanar vectors $\{e_1, e_3, v_2\}$ and re-normalizing via the unique
+linear map in $\mathrm{GL}_3(\F_7)$ fixing $e_2$ defines an $S_3$-action on
+these coefficient pairs $(a, b)$ that preserves the short-zero-free $9$-core
+hypothesis, partitioning the $15$ surviving pairs into exactly three orbits
+with canonical representatives:
+\[
+  v_2 = (1, 0, 1)\; (\text{size } 3), \qquad
+  v_2 = (1, 0, 2)\; (\text{size } 6), \qquad
+  v_2 = (1, 0, 3)\; (\text{size } 6).
+\]
+Exhaustive $343$-bit length-stratified branch-and-bound in $\F_7^3$
+(\code{certify_53a_world_record.py}, running in $\sim 13\mathrm{s}$ in pure
+stdlib Python) enumerates all $8$-vector multiplicity-$6$ completions under
+these three fixed normalizations ($170 + 25 + 25 = 220$ completions) and
+certifies that \textbf{zero} $9$-vector multiplicity-$6$ cores exist ($0$ in
+every orbit). Contradiction! Thus $\etaconst(C_7^3) \le 94$.
+
+Plugging $\etaconst(C_7^3) \le 94$ into Lemma~\ref{lem:fs} with
+$\dav_1(C_7^3) = 19$, $\dav_2(C_7^3) \le 29$, $\sconst_{\le 10}(C_7^3) \le 39$
+(Theorem~\ref{thm:base}), $\sconst_{\le 9}(C_7^3) \le 79$~(I4), and
+$\sconst_{\le 8}(C_7^3) \le 87$~(I3) yields
+$\dav_6 \le 69 \xrightarrow{L=9} \dav_7 \le 78 \xrightarrow{L=8} \dav_8 \le 86$.
+Since $86 + 7 = 93 \ge 94 - 1$, Lemma~\ref{lem:fs}(iii) stabilizes at
+$k_0 = 8$ with $A(7) = 86 - 56 = 30$ and $c(7) = 30 - 12 = 18$ (formally
+checked as \code{ladder_p7_A30}).
+\end{proof}
+
+\section{Explicit \texorpdfstring{$p = 17$}{p = 17} Ladder, \texorpdfstring{$Q \ge 19$}{Q >= 19} Tail, and Proof of Theorem~\ref{thm:global}}
+\label{sec:global}
+
+\begin{lemma}[Explicit $p = 17$ Ladder and Excess Peeling]
+\label{lem:p17-peel}
+\begin{enumerate}[label=\textup{(\roman*)},nosep,leftmargin=2em]
+  \item For all $k \ge 1$, $\dav_k(C_{17}^3) \le 17k + 94$, giving
+  $A(17) = 94$, $c(17) = 62$, and $\rho(17) = 31/8 = 3.875$.
+  \item If $\dav(C_m^3) \le 3m - 2 + E$ ($m \ge 1$) and
+  $\dav_k(C_p^3) \le pk + 2(p - 1) + c(p)$ for all $k \ge 1$, then
+  $\dav(C_{pm}^3) \le 3pm - 2 + (p E + c(p))$.
+  \item If $c(p)/(p - 1) \le M$ for every prime $p$, then for every prime power
+  $Q = q^a$ and every integer $u \ge 1$, $E(Q u) \le M(u - 1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), Theorem~\ref{thm:base} gives $\dav_1(C_{17}^3) = 49$,
+$\dav_2(C_{17}^3) \le 74$, and $\sconst_{\le 25}(C_{17}^3) \le 99$; five steps
+at $L = 25$ give $\dav_7 \le 199$. Eriksson's Theorem~3.3~(I1) at $p = 17$ with
+$r = 7, 4, 2, 1, 0$ gives $\sconst_{\le 24} \le 221$, $\sconst_{\le 21} \le 245$,
+$\sconst_{\le 19} \le 261$, $\sconst_{\le 18} \le 270$, and
+$\etaconst(C_{17}^3) \le 287$. Four Freeze--Schmid steps yield
+$\dav_8 \le 223$, $\dav_9 \le 244$, $\dav_{10} \le 263$, and $\dav_{11} \le 281$.
+Since $281 + 17 = 298 \ge 287 - 1$, Lemma~\ref{lem:fs}(iii) stabilizes at
+$A(17) = 281 - 187 = 94$ and $c(17) = 94 - 32 = 62$ (\code{ladder_p17_A94}).
+Parts~(ii)--(iii) follow from Lemma~\ref{lem:fs}(i) and Olson's $E(q^a) = 0$ by
+induction on $u$ (\code{excess_peel_step}, \code{excess_uniform_peel}).
+\end{proof}
+
+Table~\ref{tab:local} collects all local constants $A(p)$, $c(p)$, and
+$\rho(p) = c(p)/(p - 1)$ entering our global induction.
+
+\begin{table}[!htbp]
+\centering
+\caption{Local multi-zero-sum constants $\dav_k(C_p^3) \le pk + A(p)$ and
+excess constants $c(p) = A(p) - 2(p - 1)$ across all primes $p$.}
+\label{tab:local}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+Prime $p$ & $A(p)$ & $c(p)$ & $\rho(p) = c(p)/(p - 1)$ & Source \\
+\midrule
+$2$ & $3$ & $1$ & $1.0000$ & $\dav_1 = 4 \xrightarrow{L=3} \dav_2 \le 7$, $\etaconst \le 8$~\cite{Xiang2026,Eri53a2026} \\
+$3$ & $6$ & $2$ & $1.0000$ & $\dav_1 = 7 \xrightarrow{2\times 4} \dav_3 \le 15$, $\etaconst \le 17$ (Thm.~\ref{thm:base}(v)) \\
+$5$ & $16$ & $8$ & $2.0000$ & $\etaconst(C_5^3) \le 47$~\cite[Thm.~6.3]{Eri53a2026} \\
+$7$ & $\mathbf{30}$ & $\mathbf{18}$ & $\mathbf{3.0000}$ & \textbf{Thm.~\ref{thm:eta7-94}} ($\etaconst(C_7^3) \le 94$) + (I3)--(I4) \\
+$11$ & $\mathbf{56}$ & $\mathbf{36}$ & $\mathbf{3.6000}$ & \textbf{Thm.~\ref{thm:s14-p11}} ($\sconst_{\le 14}(C_{11}^3) \le 142$) + (I1) \\
+$13$ & $69$ & $45$ & $3.7500$ & $\dav_7 \le 151 \to \dav_{10} \le 199$~\cite[Prop.~4.2]{Eri53a2026} \\
+$17$ & $\mathbf{94}$ & $\mathbf{62}$ & $\mathbf{3.8750}$ & \textbf{Lem.~\ref{lem:p17-peel}(i)} ($p = 17$ ladder + (I1)) \\
+$p \ge 19$ & $\le \lfloor\frac{628(p-1)}{100}\rfloor$ & $\le \lfloor\frac{428(p-1)}{100}\rfloor$ & $\le 4.2800$ & Universal 4-step bound~\cite[Thm.~4.1]{Eri53a2026} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+By Table~\ref{tab:local}, every prime $p \ge 2$ satisfies
+$\rho(p) \le M := 428/100$. Fix any integer $n \ge 2$. By prime-power
+factorization (\code{prime_power_dichotomy_19}), exactly one of two cases holds:
+
+\smallskip\noindent\textbf{Case~1 ($n$ has a prime-power factor $Q = q^a \ge 19$).}
+Write $n = Q u$ ($u \ge 1$). By Lemma~\ref{lem:p17-peel}(iii),
+\[
+  E(n) \;\le\; \frac{428}{100}(u - 1) \;<\; \frac{428}{1900}(19u - 1)
+  \;\le\; \frac{107}{475}(n - 1) \;<\; \frac{9}{38}(n - 1) \;<\; \frac{18}{71}(n - 1),
+\]
+since $107 \cdot 38 = 4066 < 4275 = 9 \cdot 475$ and
+$9 \cdot 71 = 639 < 684 = 18 \cdot 38$ (\code{tail_Q_ge_19_beats_both},
+\code{strict_rational_improvements}). Hence
+$(\dav(C_n^3) - 1)/(n - 1) < 1532/475 \approx 3.225263 < 123/38 < 13/4 < 231/71$.
+
+\smallskip\noindent\textbf{Case~2 (Every prime-power factor of $n$ is $\le 18$).}
+Then $n$ divides $2^4 \cdot 3^2 \cdot 5 \cdot 7 \cdot 11 \cdot 13 \cdot 17 = 12{,}252{,}240$,
+leaving exactly $5 \cdot 3 \cdot 2^5 - 1 = 479$ integers $n \ge 2$. Choosing
+an active prime-power factor $Q \mid n$ as base ($E(Q) = 0$) and peeling the
+remaining primes via Lemma~\ref{lem:p17-peel}(ii) in increasing order of
+$\rho(p)$ ($2, 3, 5, 7, 11, 13, 17$) achieves the exact minimum excess bound
+over all peeling orders for a fixed base: peeling $p$ before $q$ is weakly
+preferable to $q$ before $p$ precisely when
+$q c(p) + c(q) \le p c(q) + c(p)$, i.e., $\rho(p) \le \rho(q)$, and we may
+include the full prime-power factor of the chosen base prime since all extra
+charges are nonnegative. Minimizing over the active prime-power bases across all
+$479$ divisors—checked both by two independent recursions (dynamic programming
+and Smith's rule) in \code{certify_53a_world_record.py} and by Lean~4 kernel
+\code{decide} (\code{all_479_divisors_verified}, \code{all_479_goodBase_ok},
+\code{global_C53_le_231_71})—yields:
+\begin{itemize}[nosep,leftmargin=1.6em]
+  \item Largest normalized upper estimate over all $n \ge 2$: $E(143) \le 36$ at
+  $n = 143 = 11 \cdot 13$, giving $\dav(C_{143}^3) \le 463$ and
+  $3 + 36/142 = 231/71 \approx 3.25352113$.
+  \item Largest normalized upper estimate over all $n \ge 2$, $n \neq 143$:
+  $E(77) \le 18$ at $n = 77 = 7 \cdot 11$, giving $\dav(C_{77}^3) \le 247$ and
+  $3 + 18/76 = 123/38 \approx 3.23684211 < 13/4 = 3.25$.
+\end{itemize}
+Table~\ref{tab:bottlenecks} ranks the five largest normalized upper estimates
+among the $479$ divisors and lists the universal $Q \ge 19$ tail separately.
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\caption{Largest normalized upper estimates among the $479$ divisors $n > 1$ of
+$12{,}252{,}240$ with $c = (1, 2, 8, 18, 36, 45, 62)$ for
+$p \in \{2, 3, 5, 7, 11, 13, 17\}$, with the $Q \ge 19$ universal tail listed
+separately.}
+\label{tab:bottlenecks}
+\small
+\begin{tabular}{@{}rrcrrc@{}}
+\toprule
+Rank & $n$ & Factorization & $E(n) \le$ & $\dav(C_n^3) \le$ & Bound on $(\dav(C_n^3)-1)/(n-1)$ \\
+\midrule
+$1$ & $\mathbf{143}$ & $11 \cdot 13$ & $36$ & $\mathbf{463}$ & $\mathbf{231/71 \approx 3.253521}$ (sole $\ge 13/4$) \\
+$2$ & $\mathbf{77}$ & $7 \cdot 11$ & $18$ & $\mathbf{247}$ & $\mathbf{123/38 \approx 3.236842}$ ($< 13/4$) \\
+$3$ & $35$ & $5 \cdot 7$ & $8$ & $111$ & $55/17 \approx 3.235294$ ($< 13/4$) \\
+$4$ & $\mathbf{1001}$ & $7 \cdot 11 \cdot 13$ & $234$ & $\mathbf{3235}$ & $1617/500 = 3.234000$ ($< 13/4$) \\
+$5$ & $2431$ & $11 \cdot 13 \cdot 17$ & $513$ & $7804$ & $289/90 \approx 3.211111$ ($< 13/4$) \\
+--- & $Q \ge 19$ & $Q \cdot u$ & $<\frac{107}{475}(n-1)$ & --- & $< 1532/475 \approx 3.225263$ ($< 13/4$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Remaining Index \texorpdfstring{$n = 143$}{n = 143} in These Estimates}
+\label{sec:obstructions}
+
+In our explicit upper estimates, $n = 143 = 11 \cdot 13$ is the sole integer
+$n \ge 2$ whose bound exceeds $13/4 = 3.25$; this says nothing about where the
+actual supremum $C_{53}$ is attained (the classical conjecture $\dav(C_n^3) = 3n - 2$
+predicts $C_{53} = 3$). If $A(11)$ could be lowered by $1$ from $56$ to $55$
+($c(11) = 35$), then $\dav(C_{143}^3) \le 462$ would follow immediately; since
+$123/38 < 461/142 \approx 3.246479 < 13/4$, this would push the global bound
+below $13/4$. Within the present proof framework, two specific limitations
+explain why our accounting stops at $142$:
+\begin{enumerate}[nosep,leftmargin=1.8em]
+  \item \textbf{Accounting budget in Stage~1:} In the present two-copy
+  Reserve-and-Absorb accounting, Stage~1 linear failure at $t = M_1$ reaches
+  exactly $142$ (at $p = 11, r = 3$), and the analogous budget at $r = 1$
+  reaches $158$ (above the $154$ needed to lower $\dav_{10}(C_{11}^3)$ to
+  $165$). This reflects the worst-case bound of this particular block-selection
+  and charging scheme, not a lower bound on alternative block constructions.
+  \item \textbf{Plane-pigeonhole scaling at $p = 11$:} Whereas $p = 5$
+  ($47 < 52$) and $p = 7$ ($94 < 102$) sit inside the range where plane
+  pigeonhole forces a large multiplicity-$(p-1)$ core, at $p = 11$ twelve
+  planes through a weight-$10$ line permit up to $10 + 12 \cdot 20 = 250 \gg 166$,
+  so raw plane counting alone is insufficient at $p = 11$.
+\end{enumerate}
+
+\section{Machine Verification, Formalization Scope, and Provenance}
+\label{sec:verification}
+
+We provide a two-layer verification archive alongside this manuscript:
+\begin{enumerate}[nosep,leftmargin=1.8em]
+  \item \textbf{AST-pure zero-float Python verifier (\code{certify_53a_world_record.py}):}
+  Uses Python~3 standard library only, refuses optimized execution (\code{-O}/\code{-OO})
+  so assertions cannot be disabled, and audits its own AST for $(0, 0, 0)$
+  float/complex literals, float-producing calls, floating-point module imports,
+  and non-path true division (\code{ast.Div}). It checks the finite calculations
+  for Lemma~\ref{lem:A} (all $65$ canonical elliptic $12$-conics and all
+  $1{,}041$ other normalized parameter cases, certifying $|R| \le 106$ for
+  $|Z| > 110$ and $|R| \le 110$ overall), Lemma~\ref{lem:B} (Frobenius
+  exponents, exhaustive $Q^-(3, 3)$ cross-check across all $59{,}046$ coprime
+  $Q_2$, all $330$ seven-subsets of $\F_{11}$, and all $9$ two-direction
+  witnesses), Theorem~\ref{thm:s14-p11} (all branch and $(j_1, j_2, t)$
+  inequalities, intermediate maxima, and the $p = 11$ ladder),
+  Theorem~\ref{thm:eta7-94} (exact $f(7, 1..5)$, 2D mult-$6$ structure,
+  $15$-to-$3$ $S_3$-orbit reduction on coefficient pairs, exhaustive $3$-orbit
+  $9$-core elimination with $220$ normalized $8$-core completions and $0$
+  $9$-cores, plus a $48$-term regression witness), Theorem~\ref{thm:global}
+  (all seven local prime ladders $p \in \{2, 3, 5, 7, 11, 13, 17\}$, the
+  $Q \ge 19$ tail, and all $479$ divisors of $12{,}252{,}240$ by both DP and
+  Smith's rule including top-$5$ and rank-$9$ ordering assertions), plus
+  Lean identifier consistency, BibTeX hygiene, and deterministic PDF build
+  reproducibility.
+  \item \textbf{Standalone pure-\code{Init} Lean~4.34.1 library (\code{lean_bundle/}):}
+  Zero Mathlib dependencies, compiled with \code{lake --wfail build}
+  (\code{-DwarningAsError=true}) and independently replayed with
+  \code{lake env leanchecker -v --fresh DavenportC53Record}. Across $3$ content
+  modules ($33$ theorems) and \code{AuditAxioms.lean} ($20$ audited headline
+  declarations), every declaration uses strictly zero \code{sorryAx}, zero
+  \code{native_decide} (\code{Lean.ofReduceBool}), and only standard Lean~4
+  axioms ($\subseteq \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}$).
+  \textbf{Explicit formalization scope:} in \code{Defs.lean}, \code{D},
+  \code{Dk}, and \code{sLe} are uninterpreted abstract predicates inside
+  \code{GroupBounds} (whose fields assume monotonicity, Olson's theorem, the
+  inductive method, and Freeze--Schmid); the helper types \code{Vec3}/\code{sum3}
+  in \code{Defs.lean} are standalone and not wired to \code{GroupBounds}, and no
+  concrete sequence model over $(\Z/n\Z)^3$ is instantiated in Lean. The ladders
+  for $p \in \{7, 11, 17\}$ are proved as separate implications (the primes
+  $p \in \{2, 3, 5, 13\}$ have no Lean ladders), while \code{global_C53_le_231_71}
+  takes the universal prime bound and all seven local linear bounds directly as
+  hypotheses (proving both the all-$n$ bound $231/71$ and the $n \neq 143$ bound
+  $123/38$ as a conjunction; the header comment in \code{GlobalC53.lean}
+  informally labels the second clause \code{global_non143_lt_325}).
+\end{enumerate}
+
+Table~\ref{tab:scope} states the exact formalization boundary without ambiguity,
+and Table~\ref{tab:lean} indexes the Lean~4.34.1 modules and headline
+declarations.
+
+\begin{table}[!htbp]
+\centering
+\caption{Explicit verification boundary across Lean~4.34.1 kernel proofs,
+AST-pure zero-float exact Python checks, and paper proofs.}
+\label{tab:scope}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.48\linewidth}@{}}
+\toprule
+Result / Component & Verification Layer & Exact Scope and Dependencies \\
+\midrule
+Freeze--Schmid ladders ($p = 7, 11, 17$), linear stabilization, excess peeling,
+$Q \ge 19$ tail, $479$ divisors, all-$n$ \code{global_C53_le_231_71}
+& \textbf{Lean~4.34.1 kernel} + Python
+& Conditional on the abstract laws in \code{GroupBounds} (\code{D}, \code{Dk},
+\code{sLe} uninterpreted; \code{Vec3}/\code{sum3} unused), the all-prime bound,
+and seven local linear bounds taken directly as hypotheses. Ladders for
+$p \in \{7, 11, 17\}$ are separate implications ($p \in \{2,3,5,13\}$ checked
+in Python). No concrete sequence model is instantiated in Lean. \\
+$65$ canonical elliptic $12$-conics, $330$ $7$-subsets of $\F_{11}$, $9$ two-dir
+witnesses, Frobenius $Q^-(3, 11)$ exponents, Lucas $e_{11}$, Two-Stage
+Reserve-and-Absorb budget checks ($\le 142$, remainders $> 111, > 36$)
+& \textbf{Lean~4.34.1 kernel} + Python
+& Kernel-\code{decide} and \code{omega} proofs in \code{QuadricAndReserve.lean}
+(axioms $\subseteq \{\code{propext}, \code{Quot.sound}\}$, zero \code{native_decide});
+tighter intermediate ceilings checked in Python. \\
+$1{,}041$ other normalized quadric parameter cases in $\F_{11}^3$ (Lemma~\ref{lem:A});
+$\etaconst(C_7^3) \le 94$ ($f(7,1..5)$, 2D mult-$6$, $3$-orbit $9$-core
+elimination); ladders for $p \in \{2,3,5,13\}$
+& \textbf{Exact Python} + Paper
+& Certified deterministically by AST-pure $(0,0,0)$ zero-float integer code in
+\code{certify_53a_world_record.py} ($\sim 18\mathrm{s}$ total); not ported
+to Lean kernel \code{decide}. \\
+Geometric reducibility (Lem.~\ref{lem:geom-red}), Coprime Quadric Dichotomy
+(Thm.~\ref{thm:dichotomy}), Two-Stage group-ring realization (Thm.~\ref{thm:s14-p11}),
+$\PP^2(\F_7)$ $9$-arc parity (Lem.~\ref{lem:9arc})
+& \textbf{Paper proof}
+& Complete import-free proofs in Sections~\ref{sec:lemmasAB}--\ref{sec:eta7}
+(with exhaustive $Q^-(3, 3)$ sanity check in Python). \\
+Base bounds: Olson, Reiher, $\etaconst(C_p^2)$, $\etaconst(C_3^3)$, Zhang;
+and Dec~2026 bounds (I1)--(I4) from~\cite{Eri53a2026,NW2026}
+& \textbf{Cited literature}
+& Peer-reviewed base theorems (Theorem~\ref{thm:base}, with self-contained proofs
+for $\dav_2$, BSP $6p-3$, Zhang $s_{\le 4}$) plus unrefereed December~2026
+preprint inputs (I1)--(I4) explicitly itemized in Section~\ref{sec:prelim}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Standalone pure-\code{Init} Lean~4.34.1 module inventory
+(\code{DavenportC53Record}, $3$ content modules, $33$ theorems, $20$ audited
+headline declarations in \code{AuditAxioms.lean}, zero \code{sorryAx}, zero
+\code{native_decide}).}
+\label{tab:lean}
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}c>{\raggedright\arraybackslash}p{.65\linewidth}@{}}
+\toprule
+Module & Thms & Selected Verified Declarations \\
+\midrule
+\code{Defs} & $5$ &
+\code{GroupBounds}, \code{linear_stabilization}, \code{peel_arith_eq},
+\code{excess_peel_step}, \code{excess_prime_pow}, \code{excess_mono}. \\
+\code{QuadricAndReserve} & $7$ &
+\code{all_65_elliptic_conics_f11_ok}, \code{all_330_subsets_f11_full},
+\code{two_dir_all_9_pigeonhole}, \code{frobenius_qminus_11_exponents_ok},
+\code{lucas_e11_identity}, \code{stage0_and_caseA_f11_ok},
+\code{two_stage_reserve_absorb_branch_ok}. \\
+\code{GlobalC53} & $21$ &
+\code{ladder_p7_A30}, \code{ladder_p11_A56}, \code{ladder_p17_A94},
+\code{excess_uniform_peel}, \code{tail_Q_ge_19_beats_both},
+\code{prime_power_dichotomy_19}, \code{all_479_divisors_verified},
+\code{all_479_goodBase_ok}, \code{global_C53_le_231_71},
+\code{strict_rational_improvements}, \code{key_composite_bounds}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Availability.}
+{\raggedright The accompanying \code{v1.0.0} verification archive contains the manuscript
+(\code{main.pdf}, \code{main.tex}, \code{references.bib}), documentation
+(\code{README.md}, \code{LICENSE}), the exact verifier script
+\code{certify_53a_world_record.py}, the standalone Lean~4.34.1 library in
+\code{lean_bundle/}, and the checksum manifest
+\code{SHA256SUMS.txt}. Code and Lean~4 files are licensed under the MIT
+License. Manuscript text and tables are licensed under CC~BY~4.0.\\
+Zenodo archive: \url{https://doi.org/10.5281/zenodo.25334452}\\
+GitHub release: \url{https://github.com/joangorting/ainders-davenport-c3-bound}\par}
+
+\paragraph{AI assistance and review status.}
+AI systems (OpenAI GPT-5.4 / Codex, Claude Fable~5.2, and Astra Pro)
+substantially assisted with proof exploration, finite exact integer searches
+(the $1{,}041$ normalized quadric parameter cases and the three-orbit $\F_7^3$
+elimination), Lean~4 formalization across \code{DavenportC53Record}, Python
+verification scripting, two independent blind pre-release technical audits
+prior to the final \code{v1.0.0} revision, citation auditing, and manuscript
+drafting. Anders Houlberg designed and directed the research workflow and takes
+full responsibility for the mathematical claims, citations, formalization scope
+disclosures, and final text. This work has not yet been peer-reviewed by
+independent human researchers.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}
